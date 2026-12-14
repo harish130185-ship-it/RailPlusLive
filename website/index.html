@@ -7,16 +7,16 @@
   <meta name="description" content="RailPlus — IRCTC-inspired Indian Railway Booking Assistance, PNR Status, Seat Availability & Live Train Tracking" />
   <title>RailPlus — IRCTC-Inspired Indian Railway Ticket Booking &amp; Live Enquiry</title>
   
-  <link rel="icon" type="image/png" href="logo.png" />
-  <link rel="apple-touch-icon" href="icon-192.png" />
-  <link rel="manifest" href="manifest.webmanifest" />
+  <link rel="icon" type="image/png" href="/logo.png" />
+  <link rel="apple-touch-icon" href="/icon-192.png" />
+  <link rel="manifest" href="/manifest.webmanifest" />
 
   <!-- Google Fonts for crisp typography (Inter & Hindi Noto Sans) -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Sans+Devanagari:wght@400;500;600;700&display=swap" rel="stylesheet">
 
-  <link rel="stylesheet" href="styles.css?v=22.0" />
+  <link rel="stylesheet" href="/styles.css?v=24.0" />
 </head>
 <body>
 
@@ -25,7 +25,7 @@
     <div class="pwa-modal-card install-choice-modal">
       <div class="pwa-modal-header">
         <div class="pwa-brand-icon">
-          <img src="logo.png" alt="RailPlus" style="width:28px;height:28px;object-fit:contain;background:#ffffff;border-radius:4px;padding:2px;" />
+          <img src="/logo.png" alt="RailPlus" style="width:28px;height:28px;object-fit:contain;background:#ffffff;border-radius:4px;padding:2px;" />
         </div>
         <h3 data-i18n="install_modal_title">Install RailPlus App</h3>
         <button type="button" id="btn-close-pwa-modal" class="modal-close-btn" aria-label="Close">✕</button>
@@ -50,9 +50,9 @@
             <p class="install-option-desc" data-i18n="install_option_apk_desc">
               Download the official Android APK directly. Fast installation for all Android smartphones.
             </p>
-            <a href="railplus.apk" download="railplus.apk" id="btn-download-apk" class="install-action-btn btn-apk">
+            <a href="/railplus.apk" download="railplus.apk" id="btn-download-apk" class="install-action-btn btn-apk">
               <span>📥</span>
-              <span data-i18n="install_btn_apk">Download APK (v1.0.0)</span>
+              <span data-i18n="install_btn_apk">Download APK (v1.0.2)</span>
             </a>
           </div>
 
@@ -113,7 +113,7 @@
       <div class="header-brand">
         <a href="#home" class="logo-link" id="brand-logo-btn" title="RailPlus — Home / Reset">
           <div class="logo-symbol">
-            <img src="logo.png" alt="RailPlus Logo" class="brand-logo-img" />
+            <img src="/logo.png" alt="RailPlus Logo" class="brand-logo-img" />
           </div>
           <div class="brand-details">
             <span class="brand-title">Rail<strong>Plus</strong></span>
@@ -133,12 +133,9 @@
         <a href="#live" id="nav-live" class="nav-item">
           <span>📍</span> <span data-i18n="nav_live">Live Status</span>
         </a>
-        <button type="button" id="nav-btn-passengers" class="nav-item-btn">
-          <span>👤</span> <span data-i18n="nav_passengers">Passenger Master</span>
-        </button>
       </nav>
 
-      <!-- Header Utilities (Language Switcher, Theme Toggle, Single Install Button, Dashboard) -->
+      <!-- Header Utilities (Language Switcher, Theme Toggle, Single Install Button, Menu) -->
       <div class="header-actions">
         <!-- Multilanguage Dropdown (Compact) -->
         <div class="lang-selector-wrapper" title="Change Language">
@@ -155,22 +152,16 @@
           🌙
         </button>
 
-        <!-- Controlled PWA Install Button (Only 1 visible install location) -->
-        <button type="button" id="header-install-btn" class="header-install-action" title="Install RailPlus PWA">
+        <!-- Controlled PWA / APK Install Button -->
+        <button type="button" id="header-install-btn" class="header-install-action" title="Install RailPlus App">
           <span>📲</span>
           <span data-i18n="btn_install_app">Install App</span>
         </button>
 
-        <!-- User Login Button (Paytm-style) -->
-        <button type="button" id="btn-header-login" class="header-action-btn user-login-btn" title="RailPlus Account" aria-label="RailPlus Account">
-          <span id="header-user-avatar">👤</span>
-          <span id="header-user-label" class="desktop-only-text" data-i18n="btn_login">Login</span>
-        </button>
-
-        <!-- User Dashboard Button -->
-        <button type="button" id="btn-open-dashboard" class="header-action-btn dashboard-icon-btn" title="User Dashboard" aria-label="Open User Dashboard">
+        <!-- Quick Menu / Tools Button -->
+        <button type="button" id="btn-open-dashboard" class="header-action-btn dashboard-icon-btn" title="Menu &amp; Tools" aria-label="Open Menu &amp; Tools">
           <span>⚙️</span>
-          <span class="desktop-only-text" data-i18n="btn_dashboard">Dashboard</span>
+          <span class="desktop-only-text" data-i18n="btn_dashboard">Menu</span>
         </button>
 
         <!-- Mobile Menu Hamburger -->
@@ -672,14 +663,6 @@
 
         <!-- Quick Shortcuts Row -->
         <div class="quick-shortcuts-row">
-          <div class="shortcut-card" id="shortcut-passenger-master" role="button" tabindex="0">
-            <div class="shortcut-icon">👤</div>
-            <div class="shortcut-info">
-              <strong data-i18n="shortcut_passengers_title">Passenger Master</strong>
-              <span data-i18n="shortcut_passengers_desc">Save &amp; Auto-fill passengers</span>
-            </div>
-          </div>
-
           <div class="shortcut-card" id="shortcut-saved-journeys" role="button" tabindex="0">
             <div class="shortcut-icon">⭐</div>
             <div class="shortcut-info">
@@ -775,12 +758,12 @@
           </div>
 
           <h4 style="margin:12px 0 8px;font-size:0.95rem;color:var(--text-main);display:flex;justify-content:space-between;align-items:center;">
-            <span data-i18n="select_passengers_title">Select Passengers (Max 6)</span>
-            <button type="button" id="btn-quick-add-pax" class="btn-link-action" style="font-size:0.8rem;background:none;border:none;color:#ea580c;font-weight:700;cursor:pointer;" data-i18n="btn_add_new_passenger">+ Add New Passenger</button>
+            <span data-i18n="select_passengers_title">Trip Passengers (Optional, Not Saved)</span>
+            <button type="button" id="btn-quick-add-pax" class="btn-link-action" style="font-size:0.8rem;background:none;border:none;color:#ea580c;font-weight:700;cursor:pointer;" data-i18n="btn_add_new_passenger">+ Add Passenger</button>
           </h4>
 
           <div id="booking-passenger-selection-list" class="passenger-pick-list">
-            <!-- Rendered from Passenger Master -->
+            <!-- Rendered in-memory for this trip only (no login or saving) -->
           </div>
 
           <!-- Inline Quick Add Passenger Form (Collapsible) -->
@@ -812,7 +795,7 @@
             </div>
             <div style="display:flex;justify-content:flex-end;gap:8px;margin-top:10px;">
               <button type="button" id="btn-cancel-qadd" class="filter-pill" data-i18n="btn_cancel">Cancel</button>
-              <button type="button" id="btn-save-qadd" class="btn-search-saved-route" data-i18n="btn_save_pax">Save &amp; Select</button>
+              <button type="button" id="btn-save-qadd" class="btn-search-saved-route" data-i18n="btn_save_pax">Add to Trip</button>
             </div>
           </div>
         </div>
@@ -821,17 +804,6 @@
         <div id="booking-handoff-section" style="display:none;">
           <div class="journey-summary-box" id="booking-final-review">
             <!-- Review Details -->
-          </div>
-
-          <!-- Paytm-style Saved IRCTC User Bar -->
-          <div style="margin:12px 0;padding:10px 14px;background:#f0f9ff;border-radius:8px;border:1px solid #bae6fd;display:flex;align-items:center;justify-content:space-between;">
-            <div>
-              <div style="font-size:0.72rem;color:#0284c7;font-weight:700;letter-spacing:0.5px;">IRCTC USER ID (PRE-FILL ASSIST)</div>
-              <div id="booking-review-irctc-user" style="font-size:0.95rem;font-weight:700;color:#0f172a;">Not saved (Optional)</div>
-            </div>
-            <button type="button" id="btn-edit-irctc-username" style="background:#fff;border:1px solid #0284c7;color:#0284c7;border-radius:6px;padding:4px 10px;font-size:0.75rem;font-weight:600;cursor:pointer;">
-              ✏️ Set IRCTC ID
-            </button>
           </div>
 
           <!-- RailPlus Human Verification Challenge (Server Validated) -->
@@ -878,97 +850,7 @@
     </div>
   </div>
 
-  <!-- 2. Passenger Master Management Modal -->
-  <div id="passenger-master-modal" class="passenger-modal-overlay" hidden>
-    <div class="passenger-modal-card">
-      <div class="modal-header-irctc">
-        <h3>
-          <span>👤</span>
-          <span data-i18n="passenger_master_title">Passenger Master</span>
-        </h3>
-        <button type="button" id="btn-close-passenger-modal" class="modal-close-btn" aria-label="Close">✕</button>
-      </div>
-
-      <div class="modal-body-scroll">
-        <!-- Add Passenger Form -->
-        <form id="add-passenger-form" style="background:var(--bg-card-subtle);border:1px solid var(--border-light);border-radius:10px;padding:16px;margin-bottom:18px;">
-          <h4 style="margin-bottom:12px;font-size:0.95rem;" data-i18n="add_passenger_heading">Add New Passenger</h4>
-          
-          <div style="display:flex;flex-direction:column;gap:10px;">
-            <div>
-              <label class="field-label" data-i18n="lbl_pax_name">Full Name (as per Govt ID)</label>
-              <input id="pm-name" type="text" required placeholder="e.g. Ramesh Kumar" style="width:100%;padding:8px 12px;border:1px solid var(--border-light);border-radius:6px;background:var(--bg-card);" />
-            </div>
-
-            <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;">
-              <div>
-                <label class="field-label" data-i18n="lbl_pax_age">Age (Years)</label>
-                <input id="pm-age" type="number" min="1" max="125" required placeholder="Age" style="width:100%;padding:8px 12px;border:1px solid var(--border-light);border-radius:6px;background:var(--bg-card);" />
-              </div>
-              <div>
-                <label class="field-label" data-i18n="lbl_pax_gender">Gender</label>
-                <select id="pm-gender" style="width:100%;padding:8px 12px;border:1px solid var(--border-light);border-radius:6px;background:var(--bg-card);">
-                  <option value="Male" data-i18n="gender_male">Male (पुरुष)</option>
-                  <option value="Female" data-i18n="gender_female">Female (महिला)</option>
-                  <option value="Transgender" data-i18n="gender_trans">Transgender (ट्रांसजेंडर)</option>
-                </select>
-              </div>
-            </div>
-
-            <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;">
-              <div>
-                <label class="field-label" data-i18n="lbl_pax_berth">Berth Preference</label>
-                <select id="pm-berth" style="width:100%;padding:8px 12px;border:1px solid var(--border-light);border-radius:6px;background:var(--bg-card);">
-                  <option value="No Preference">No Preference</option>
-                  <option value="Lower">Lower Berth</option>
-                  <option value="Middle">Middle Berth</option>
-                  <option value="Upper">Upper Berth</option>
-                  <option value="Side Lower">Side Lower</option>
-                  <option value="Side Upper">Side Upper</option>
-                  <option value="Window Seat">Window Seat</option>
-                </select>
-              </div>
-              <div>
-                <label class="field-label" data-i18n="lbl_pax_food">Food Preference</label>
-                <select id="pm-food" style="width:100%;padding:8px 12px;border:1px solid var(--border-light);border-radius:6px;background:var(--bg-card);">
-                  <option value="Veg" data-i18n="food_veg">Vegetarian (शाकाहारी)</option>
-                  <option value="NonVeg" data-i18n="food_nonveg">Non-Vegetarian (मांसाहारी)</option>
-                  <option value="NoFood" data-i18n="food_none">No Food (कोई भोजन नहीं)</option>
-                </select>
-              </div>
-            </div>
-
-            <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;">
-              <div>
-                <label class="field-label" data-i18n="lbl_pax_nickname">Optional Nickname</label>
-                <input id="pm-nickname" type="text" placeholder="e.g. Papa, Sister, Friend" style="width:100%;padding:8px 12px;border:1px solid var(--border-light);border-radius:6px;background:var(--bg-card);" />
-              </div>
-              <div>
-                <label class="field-label" data-i18n="lbl_pax_boarding">Preferred Boarding Station</label>
-                <input id="pm-boarding" type="text" placeholder="e.g. ST (Surat)" style="width:100%;padding:8px 12px;border:1px solid var(--border-light);border-radius:6px;background:var(--bg-card);text-transform:uppercase;" />
-              </div>
-            </div>
-
-            <div style="display:flex;justify-content:flex-end;margin-top:6px;">
-              <button type="submit" id="btn-save-passenger-master" class="submit-button" style="height:38px;padding:0 20px;" data-i18n="btn_save_passenger_master">
-                Save Passenger Details
-              </button>
-            </div>
-          </div>
-        </form>
-
-        <!-- Saved Passengers List -->
-        <h4 style="font-size:0.95rem;margin-bottom:10px;color:var(--text-main);" data-i18n="saved_passengers_list_title">
-          Saved Passengers List
-        </h4>
-        <div id="saved-passengers-list">
-          <!-- Dynamically populated from localStorage -->
-        </div>
-      </div>
-    </div>
-  </div>
-
-  <!-- 3. Saved Journeys & Station Master Modal -->
+  <!-- 2. Saved Journeys & Station Master Modal -->
   <div id="saved-journeys-modal" class="journeys-modal-overlay" hidden>
     <div class="journeys-modal-card">
       <div class="modal-header-irctc">
@@ -1002,45 +884,32 @@
     </div>
   </div>
 
-  <!-- 4. User Dashboard Modal -->
+  <!-- 3. Quick Tools & Info Menu Modal -->
   <div id="user-dashboard-modal" class="dashboard-modal-overlay" hidden>
     <div class="dashboard-modal-card">
       <div class="modal-header-irctc">
         <h3>
-          <span>👤</span>
-          <span data-i18n="dashboard_title">User Dashboard</span>
+          <span>⚙️</span>
+          <span data-i18n="dashboard_title">Menu &amp; Tools</span>
         </h3>
         <button type="button" id="btn-close-dashboard-modal" class="modal-close-btn" aria-label="Close">✕</button>
       </div>
 
       <div class="modal-body-scroll">
-        <!-- Dashboard Summary Stats -->
+        <!-- Summary Stats -->
         <div class="dashboard-grid-stats">
-          <div class="dash-stat-box">
-            <span class="stat-number" id="stat-passengers-count">0</span>
-            <span class="stat-desc" data-i18n="stat_passengers">Saved Passengers</span>
-          </div>
           <div class="dash-stat-box">
             <span class="stat-number" id="stat-journeys-count">3</span>
             <span class="stat-desc" data-i18n="stat_routes">Saved Routes</span>
           </div>
           <div class="dash-stat-box">
             <span class="stat-number" id="stat-bookings-count">0</span>
-            <span class="stat-desc" data-i18n="stat_bookings">Booking Records</span>
+            <span class="stat-desc" data-i18n="stat_bookings">Recent Lookups</span>
           </div>
         </div>
 
-        <!-- Dashboard Action Menu List -->
+        <!-- Action Menu List -->
         <div class="dashboard-menu-links">
-          <button type="button" class="dash-menu-row" id="dash-menu-passengers">
-            <span class="dash-icon">👤</span>
-            <div class="dash-info">
-              <strong data-i18n="menu_passengers">Passenger Master</strong>
-              <small>Manage family and co-travelers</small>
-            </div>
-            <span class="dash-arrow">➔</span>
-          </button>
-
           <button type="button" class="dash-menu-row" id="dash-menu-journeys">
             <span class="dash-icon">⭐</span>
             <div class="dash-info">
@@ -1089,8 +958,8 @@
           <button type="button" class="dash-menu-row" id="dash-menu-clear" style="color:#b91c1c;">
             <span class="dash-icon">🗑️</span>
             <div class="dash-info">
-              <strong data-i18n="menu_clear_data">Reset / Clear All Saved Data</strong>
-              <small>Erase stored local passengers &amp; routes</small>
+              <strong data-i18n="menu_clear_data">Reset / Clear Local Data</strong>
+              <small>Erase saved routes &amp; local history</small>
             </div>
             <span class="dash-arrow">➔</span>
           </button>
@@ -1099,75 +968,7 @@
     </div>
   </div>
 
-  <!-- 5. RailPlus Paytm-Style User Login Modal -->
-  <div id="railplus-login-modal" class="dashboard-modal-overlay" hidden>
-    <div class="dashboard-modal-card" style="max-width:440px;">
-      <div class="modal-header-irctc">
-        <h3>
-          <span>👤</span>
-          <span data-i18n="login_modal_title">Login to RailPlus</span>
-        </h3>
-        <button type="button" id="btn-close-login-modal" class="modal-close-btn" aria-label="Close">✕</button>
-      </div>
-
-      <div class="modal-body-scroll">
-        <div style="text-align:center;margin-bottom:16px;">
-          <div style="display:inline-flex;align-items:center;justify-content:center;width:48px;height:48px;background:rgba(2,132,199,0.1);border-radius:50%;margin-bottom:8px;font-size:1.5rem;">
-            🚆
-          </div>
-          <h4 style="margin:0;font-size:1.05rem;color:var(--text-main);">Paytm-Style Smart Travel Account</h4>
-          <p style="margin:4px 0 0 0;font-size:0.78rem;color:var(--text-muted);line-height:1.4;">
-            Save co-passengers, favorite routes, and your IRCTC username for fast 1-click booking handoff.
-          </p>
-        </div>
-
-        <form id="railplus-login-form" style="display:flex;flex-direction:column;gap:12px;">
-          <div>
-            <label class="field-label" data-i18n="lbl_login_identifier">Mobile Number or Email</label>
-            <input type="text" id="login-identifier-input" required placeholder="e.g. 9876543210 or user@example.com" style="width:100%;padding:9px 12px;border:1px solid var(--border-light);border-radius:8px;background:var(--bg-card);font-size:0.9rem;" />
-            <span style="font-size:0.7rem;color:var(--text-muted);">Enter 10-digit Indian mobile number or email</span>
-          </div>
-
-          <div>
-            <label class="field-label" data-i18n="lbl_login_name">Your Name (Optional)</label>
-            <input type="text" id="login-name-input" placeholder="e.g. Rahul Sharma" style="width:100%;padding:9px 12px;border:1px solid var(--border-light);border-radius:8px;background:var(--bg-card);font-size:0.9rem;" />
-          </div>
-
-          <div style="background:rgba(234,88,12,0.06);border:1px dashed #fdba74;border-radius:8px;padding:10px 12px;">
-            <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:4px;">
-              <label class="field-label" style="margin:0;color:#c2410c;font-weight:700;">IRCTC User ID (Optional)</label>
-              <span style="font-size:0.65rem;background:#ffedd5;color:#9a3412;padding:1px 6px;border-radius:4px;font-weight:600;">Username Only</span>
-            </div>
-            <input type="text" id="login-irctc-username" placeholder="e.g. rahul_rail12" style="width:100%;padding:8px 10px;border:1px solid #fed7aa;border-radius:6px;background:#fff;font-size:0.88rem;" />
-            <p style="margin:4px 0 0 0;font-size:0.7rem;color:#7c2d12;line-height:1.3;">
-              🔒 <strong>Security Guarantee:</strong> We only save your IRCTC username for fast copy/handoff. We NEVER ask for, accept, or store your IRCTC password, OTP, or PIN.
-            </p>
-          </div>
-
-          <!-- Human Verification arithmetic in login -->
-          <div id="login-challenge-container" style="background:var(--bg-card-subtle);border:1px solid var(--border-light);border-radius:8px;padding:10px 12px;">
-            <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:4px;">
-              <label class="field-label" style="margin:0;font-size:0.75rem;">🔒 Security Verification</label>
-              <span style="font-size:0.68rem;color:#0284c7;font-weight:600;">Server Check</span>
-            </div>
-            <div style="display:flex;align-items:center;gap:8px;">
-              <span id="login-challenge-display" style="font-family:monospace;font-weight:700;font-size:0.95rem;padding:5px 10px;background:#f1f5f9;border:1px solid #cbd5e1;border-radius:4px;color:#0f172a;">...</span>
-              <input type="number" id="login-challenge-answer" required placeholder="Ans" style="width:70px;padding:6px 8px;border:1px solid var(--border-light);border-radius:6px;text-align:center;font-weight:700;background:var(--bg-card);" />
-              <span style="font-size:0.72rem;color:var(--text-muted);">(Type result)</span>
-            </div>
-          </div>
-
-          <div id="login-error-msg" style="display:none;color:#dc2626;background:#fee2e2;padding:8px 12px;border-radius:6px;font-size:0.8rem;"></div>
-
-          <button type="submit" id="btn-submit-login" class="submit-button" style="width:100%;height:40px;margin-top:4px;font-size:0.9rem;font-weight:700;">
-            Continue to RailPlus ➔
-          </button>
-        </form>
-      </div>
-    </div>
-  </div>
-
-  <!-- 6. Admin Visitor Analytics Modal (Protected) -->
+  <!-- 4. Admin Visitor Analytics Modal (Protected) -->
   <div id="admin-analytics-modal" class="dashboard-modal-overlay" hidden>
     <div class="dashboard-modal-card" style="max-width:680px;">
       <div class="modal-header-irctc">
@@ -1288,7 +1089,7 @@
     <div class="footer-inner">
       <div class="footer-col">
         <div class="footer-brand">
-          <img src="logo.png" alt="RailPlus" style="width:24px;height:24px;object-fit:contain;" />
+          <img src="/logo.png" alt="RailPlus" style="width:24px;height:24px;object-fit:contain;" />
           <span style="font-weight:700;color:#ffffff;font-size:1.05rem;">Rail<span style="color:#22c55e;">Plus</span>.in</span>
         </div>
         <p style="font-size:0.8rem;color:#94a3b8;margin-top:8px;" data-i18n="footer_desc">
@@ -1312,16 +1113,16 @@
           <li data-i18n="footer_helpline">Railway Helpline: 139 (24x7)</li>
           <li data-i18n="footer_privacy">Security: No Aadhaar or IRCTC passwords stored.</li>
           <li data-i18n="footer_encryption">Client-side local sandbox encryption.</li>
-          <li><a href="privacy.html" style="color:#93c5fd;text-decoration:none;font-weight:600;" target="_blank">🔒 Privacy Policy &amp; Disclaimer</a></li>
+          <li><a href="/privacy.html" style="color:#93c5fd;text-decoration:none;font-weight:600;" target="_blank">🔒 Privacy Policy &amp; Disclaimer</a></li>
         </ul>
       </div>
     </div>
     <div class="footer-bottom">
-      <span>&copy; 2026 RailPlus.in — All Rights Reserved. Indian Railways and IRCTC are registered trademarks of their respective owners. <a href="privacy.html" style="color:#93c5fd;text-decoration:underline;margin-left:6px;" target="_blank">Privacy Policy</a></span>
+      <span>&copy; 2026 RailPlus.in — All Rights Reserved. Indian Railways and IRCTC are registered trademarks of their respective owners. <a href="/privacy.html" style="color:#93c5fd;text-decoration:underline;margin-left:6px;" target="_blank">Privacy Policy</a></span>
     </div>
   </footer>
 
-  <script src="config.js?v=22.0"></script>
-  <script src="app.js?v=22.0"></script>
+  <script src="/config.js?v=24.0"></script>
+  <script src="/app.js?v=24.0"></script>
 </body>
 </html>

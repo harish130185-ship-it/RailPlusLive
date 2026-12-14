@@ -212,106 +212,21 @@ test('arithmetic human verification challenge generates and validates server-sid
   });
 });
 
-test('auth/login stores IRCTC username only and rejects any password/OTP', async () => {
+test('information-only mode: login and passenger master removed cleanly', async () => {
   await withServer({}, async url => {
-    // 1. Password rejection (security requirement)
-    const leakAttempt = await fetch(`${url}/api/auth/login`, {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ emailOrMobile: '9876543210', irctcUsername: 'raj123', password: 'secretpassword' })
-    });
-    assert.equal(leakAttempt.status, 400);
-    assert.match((await leakAttempt.json()).message, /सुरक्षा चेतावनी/);
+    const html = await (await fetch(url)).text();
+    assert.match(html, /RailPlus/);
+    assert.doesNotMatch(html, /railplus-login-modal/);
+    assert.doesNotMatch(html, /passenger-master-modal/);
+    assert.doesNotMatch(html, /nav-btn-passengers/);
+    assert.doesNotMatch(html, /btn-header-login/);
+    assert.doesNotMatch(html, /supabase-auth\.js/);
 
-    // 2. Valid mobile login with optional IRCTC username
-    const validLogin = await fetch(`${url}/api/auth/login`, {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ emailOrMobile: '9876543210', name: 'Raj Kumar', irctcUsername: 'raj_rail' })
-    });
-    assert.equal(validLogin.status, 200);
-    const loginData = await validLogin.json();
-    assert.equal(loginData.success, true);
-    assert.equal(loginData.user.irctcUsername, 'raj_rail');
-    assert.equal(loginData.user.emailOrMobile, '9876543210');
-  });
-});
-
-test('passenger master is login-wise: isolated per user account and prevents data leaks', async () => {
-  await withServer({}, async url => {
-    // 1. User A logs in
-    const loginA = await (await fetch(`${url}/api/auth/login`, {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ emailOrMobile: '9876543210', name: 'User A' })
-    })).json();
-    const userAId = loginA.user.id;
-
-    // 2. User B logs in
-    const loginB = await (await fetch(`${url}/api/auth/login`, {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ emailOrMobile: '9123456780', name: 'User B' })
-    })).json();
-    const userBId = loginB.user.id;
-
-    assert.notEqual(userAId, userBId);
-
-    // Clean test state for isolation test
-    await fetch(`${url}/api/user/master/passengers?userId=${userAId}&all=true`, { method: 'DELETE' });
-    await fetch(`${url}/api/user/master/passengers?userId=${userBId}&all=true`, { method: 'DELETE' });
-
-    // 3. User A adds a passenger
-    const addARes = await fetch(`${url}/api/user/master/passengers`, {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({
-        userId: userAId,
-        passenger: { name: 'User A Family', age: 35, gender: 'Male', berth: 'Lower' }
-      })
-    });
-    assert.equal(addARes.status, 200);
-
-    // 4. User B checks their master list: MUST BE EMPTY, User A's data must NEVER be visible
-    const resB = await fetch(`${url}/api/user/master/passengers?userId=${userBId}`);
-    assert.equal(resB.status, 200);
-    const getB = await resB.json();
-    assert.equal(getB.passengers.length, 0);
-
-    // 5. User B adds their own passenger
-    const addB = await fetch(`${url}/api/user/master/passengers`, {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({
-        userId: userBId,
-        passenger: { name: 'User B Friend', age: 24, gender: 'Female', berth: 'Upper' }
-      })
-    });
-    assert.equal(addB.status, 200);
-
-    // 6. User A checks their master list: MUST ONLY see User A's passenger
-    const getA = await (await fetch(`${url}/api/user/master/passengers?userId=${userAId}`)).json();
-    assert.equal(getA.passengers.length, 1);
-    assert.equal(getA.passengers[0].name, 'User A Family');
-
-    // 7. User B checks their master list: MUST ONLY see User B's passenger
-    const getB2 = await (await fetch(`${url}/api/user/master/passengers?userId=${userBId}`)).json();
-    assert.equal(getB2.passengers.length, 1);
-    assert.equal(getB2.passengers[0].name, 'User B Friend');
-
-    // 8. User A deletes their passenger: User B's passenger must remain intact
-    const paxAId = getA.passengers[0].id;
-    const delA = await fetch(`${url}/api/user/master/passengers?userId=${userAId}&id=${paxAId}`, {
-      method: 'DELETE'
-    });
-    assert.equal(delA.status, 200);
-
-    const getAAfterDel = await (await fetch(`${url}/api/user/master/passengers?userId=${userAId}`)).json();
-    assert.equal(getAAfterDel.passengers.length, 0);
-
-    const getBAfterDel = await (await fetch(`${url}/api/user/master/passengers?userId=${userBId}`)).json();
-    assert.equal(getBAfterDel.passengers.length, 1);
-    assert.equal(getBAfterDel.passengers[0].name, 'User B Friend');
+    assert.equal((await fetch(`${url}/api/auth/login`, { method: 'POST' })).status, 404);
+    assert.equal((await fetch(`${url}/api/auth/config`)).status, 404);
+    assert.equal((await fetch(`${url}/api/auth/me`)).status, 404);
+    assert.equal((await fetch(`${url}/api/user/master/passengers`)).status, 404);
+    assert.equal((await fetch(`${url}/privacy.html`)).status, 200);
   });
 });
 

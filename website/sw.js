@@ -1,11 +1,11 @@
-const CACHE_NAME = 'railplus-cache-v22';
+const CACHE_NAME = 'railplus-cache-v24';
 const ASSETS_TO_CACHE = [
   '/',
   '/index.html',
   '/privacy.html',
-  '/styles.css?v=22.0',
-  '/app.js?v=22.0',
-  '/config.js?v=22.0',
+  '/styles.css?v=24.0',
+  '/app.js?v=24.0',
+  '/config.js?v=24.0',
   '/logo.png',
   '/icon-192.png',
   '/icon-512.png',

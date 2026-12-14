@@ -2146,7 +2146,7 @@
   // Register Service Worker reliably for PWA installability
   if ('serviceWorker' in navigator) {
     window.addEventListener('load', () => {
-      navigator.serviceWorker.register('./sw.js')
+      navigator.serviceWorker.register('/sw.js')
         .then((reg) => {
           reg.update();
         })
@@ -2166,7 +2166,7 @@
       nav_passengers: 'Passenger Master',
       nav_journeys: 'Saved Journeys',
       btn_install_app: 'Install App',
-      btn_dashboard: 'My Dashboard',
+      btn_dashboard: 'Menu',
       hero_booking_title: 'Search & Book Trains',
       hero_badge: 'IRCTC Authorized Workflow',
       lbl_from_station: 'From Station',
@@ -2264,6 +2264,15 @@
       menu_theme_toggle: 'Toggle Dark / Light Theme',
       analytics_modal_title: 'Visitor Analytics Dashboard (Admin)',
       login_modal_title: 'Login to RailPlus',
+      google_login_heading: 'Sign in with Gmail',
+      google_login_subtitle: '1-click secure Google login to keep your Passenger Master private, save routes, and manage your optional IRCTC User ID.',
+      google_login_unavailable: 'Google sign-in is not configured yet on this server. You can continue using all train enquiry features without signing in.',
+      btn_continue_google: 'Continue with Google (Gmail)',
+      google_security_note: '🔒 Security Guarantee: Sign in safely through Google. We NEVER ask for, receive, or store your Gmail password or IRCTC password, OTP, or PIN.',
+      btn_continue_without_login: 'Continue without Login (PNR, Live Status & Train Search)',
+      lbl_irctc_username: 'IRCTC User ID (Optional)',
+      btn_save_irctc_id: 'Save IRCTC User ID',
+      btn_logout: 'Logout from Google',
       lbl_login_identifier: 'Mobile Number or Email',
       lbl_login_name: 'Your Name (Optional)',
       lbl_pax_boarding: 'Preferred Boarding Station',
@@ -2272,7 +2281,7 @@
       saved_journeys_intro: 'Save frequently used train routes for instantaneous 1-click search.',
       add_favorite_route_title: 'Add Favorite Route',
       btn_add_favorite_route: 'Save This Route',
-      dashboard_title: 'RailPlus User Dashboard',
+      dashboard_title: 'Menu & Tools',
       stat_passengers: 'Saved Passengers',
       stat_routes: 'Saved Routes',
       stat_bookings: 'Booking Records',
@@ -2293,7 +2302,7 @@
       install_option_apk_title: 'Android App (.APK)',
       install_option_apk_badge: 'Recommended for Android',
       install_option_apk_desc: 'Download the official Android APK directly. Fast installation for all Android smartphones.',
-      install_btn_apk: 'Download APK (v1.0.0)',
+      install_btn_apk: 'Download APK (v1.0.2)',
       install_option_pwa_title: 'Web App (Add to Home)',
       install_option_pwa_badge: 'All Devices • No Download',
       install_option_pwa_desc: 'Add directly to your home screen from your browser. Works on iPhone, Android, and Desktop.',
@@ -2315,7 +2324,7 @@
       nav_passengers: 'यात्री मास्टर',
       nav_journeys: 'सेव यात्राएं',
       btn_install_app: 'ऐप इंस्टॉल करें',
-      btn_dashboard: 'मेरा डैशबोर्ड',
+      btn_dashboard: 'मेन्यू',
       hero_booking_title: 'ट्रेन खोजें एवं यात्रा प्लान करें',
       hero_badge: 'IRCTC प्राधिकृत कार्यप्रवाह',
       lbl_from_station: 'कहाँ से (From Station)',
@@ -2413,6 +2422,15 @@
       menu_theme_toggle: 'डार्क / लाइट थीम बदलें',
       analytics_modal_title: 'विज़िटर एनालिटिक्स डैशबोर्ड (एडमिन)',
       login_modal_title: 'RailPlus लॉगिन',
+      google_login_heading: 'Gmail से लॉगिन करें',
+      google_login_subtitle: 'अपने पैसेंजर मास्टर को सुरक्षित व निजी रखने, रूट सेव करने और वैकल्पिक IRCTC यूज़रनेम जोड़ने के लिए 1-क्लिक Google लॉगिन।',
+      google_login_unavailable: 'इस सर्वर पर अभी Google साइन-इन कॉन्फ़िगर नहीं है। आप बिना लॉगिन के भी सभी ट्रेन पूछताछ सेवाएं उपयोग कर सकते हैं।',
+      btn_continue_google: 'Google (Gmail) से जारी रखें',
+      google_security_note: '🔒 सुरक्षा गारंटी: सुरक्षित Google OAuth लॉगिन। हम कभी भी आपका Gmail पासवर्ड या IRCTC पासवर्ड, OTP या पिन नहीं मांगते या सेव करते।',
+      btn_continue_without_login: 'बिना लॉगिन जारी रखें (PNR, लाइव स्टेटस व ट्रेन खोज)',
+      lbl_irctc_username: 'IRCTC यूज़र आईडी (वैकल्पिक)',
+      btn_save_irctc_id: 'IRCTC यूज़र आईडी सेव करें',
+      btn_logout: 'Google से लॉगआउट करें',
       lbl_login_identifier: 'मोबाइल नंबर या ईमेल',
       lbl_login_name: 'आपका नाम (वैकल्पिक)',
       lbl_pax_boarding: 'बोर्डिंग स्टेशन (वैकल्पिक)',
@@ -2421,7 +2439,7 @@
       saved_journeys_intro: 'बार-बार उपयोग होने वाले रूट सेव करें और 1-क्लिक में ट्रेन खोजें।',
       add_favorite_route_title: 'पसंदीदा रूट जोड़ें',
       btn_add_favorite_route: 'यह रूट सेव करें',
-      dashboard_title: 'RailPlus यूज़र डैशबोर्ड',
+      dashboard_title: 'मेन्यू व टूल्स',
       stat_passengers: 'सेव यात्री',
       stat_routes: 'सेव रूट',
       stat_bookings: 'बुकिंग रिकॉर्ड',
@@ -2442,7 +2460,7 @@
       install_option_apk_title: 'Android ऐप (.APK फ़ाइल)',
       install_option_apk_badge: 'Android फ़ोनों के लिए सर्वोत्तम',
       install_option_apk_desc: 'सीधे आधिकारिक Android APK डाउनलोड करें। सभी Android स्मार्टफोन पर तुरंत इंस्टॉल।',
-      install_btn_apk: 'APK डाउनलोड करें (v1.0.0)',
+      install_btn_apk: 'APK डाउनलोड करें (v1.0.2)',
       install_option_pwa_title: 'वेब ऐप (होम स्क्रीन में जोड़ें)',
       install_option_pwa_badge: 'सभी डिवाइस • बिना डाउनलोड',
       install_option_pwa_desc: 'बिना कोई फ़ाइल डाउनलोड किए सीधे ब्राउज़र से होम स्क्रीन पर जोड़ें। iPhone और Android दोनों पर काम करता है।',
@@ -2464,7 +2482,7 @@
       nav_passengers: 'Passenger Master',
       nav_journeys: 'Saved Journeys',
       btn_install_app: 'App Install Karein',
-      btn_dashboard: 'Mera Dashboard',
+      btn_dashboard: 'Menu',
       hero_booking_title: 'Train Khojein & Book Karein',
       hero_badge: 'IRCTC Authorized Workflow',
       lbl_from_station: 'Kahan Se (From)',
@@ -2562,6 +2580,15 @@
       menu_theme_toggle: 'Theme Change Karein',
       analytics_modal_title: 'Visitor Analytics Dashboard (Admin)',
       login_modal_title: 'RailPlus Login',
+      google_login_heading: 'Gmail se Login Karein',
+      google_login_subtitle: 'Apna Passenger Master private rakhne, routes save karne aur optional IRCTC User ID ke liye 1-click Google login.',
+      google_login_unavailable: 'Is server par abhi Google sign-in configured nahi hai. Bina login ke bhi aap sabhi train enquiry features use kar sakte hain.',
+      btn_continue_google: 'Continue with Google (Gmail)',
+      google_security_note: '🔒 Security Guarantee: Safe Google OAuth login. Hum kabhi aapka Gmail password ya IRCTC password, OTP ya PIN nahi mangte ya store karte.',
+      btn_continue_without_login: 'Bina Login Continue Karein (PNR, Live Status & Search)',
+      lbl_irctc_username: 'IRCTC User ID (Optional)',
+      btn_save_irctc_id: 'IRCTC User ID Save Karein',
+      btn_logout: 'Google se Logout Karein',
       lbl_login_identifier: 'Mobile Number ya Email',
       lbl_login_name: 'Aapka Name (Optional)',
       lbl_pax_boarding: 'Boarding Station (Optional)',
@@ -2570,7 +2597,7 @@
       saved_journeys_intro: 'Frequently used train routes save karein aur 1-click me train search karein.',
       add_favorite_route_title: 'Favorite Route Add Karein',
       btn_add_favorite_route: 'Ye Route Save Karein',
-      dashboard_title: 'RailPlus User Dashboard',
+      dashboard_title: 'Menu & Tools',
       stat_passengers: 'Saved Passengers',
       stat_routes: 'Saved Routes',
       stat_bookings: 'Booking Records',
@@ -2591,7 +2618,7 @@
       install_option_apk_title: 'Android App (.APK File)',
       install_option_apk_badge: 'Android Phones ke liye Best',
       install_option_apk_desc: 'Direct official Android APK download karein. Sabhi Android phone par instant install.',
-      install_btn_apk: 'APK Download Karein (v1.0.0)',
+      install_btn_apk: 'APK Download Karein (v1.0.2)',
       install_option_pwa_title: 'Web App (Add to Home)',
       install_option_pwa_badge: 'All Devices • No Download',
       install_option_pwa_desc: 'Bina download kiye direct browser se home screen me add karein. iPhone & Android dono par chalta hai.',
@@ -2703,288 +2730,12 @@
   $('chip-date-tomorrow')?.addEventListener('click', () => setHeroDateOffset(1));
   $('chip-date-dayafter')?.addEventListener('click', () => setHeroDateOffset(2));
 
-  // ==========================================================================
-  // PASSENGER MASTER MANAGEMENT (Login-Wise User Isolation & Cloud Sync)
-  // ==========================================================================
-  function getCurrentUser() {
-    try {
-      return typeof getUserProfile === 'function' ? getUserProfile() : null;
-    } catch (_) {
-      return null;
-    }
-  }
-
-  function getPassengerStorageKey() {
-    const u = getCurrentUser();
-    if (!u || (!u.id && !u.emailOrMobile)) {
-      return null;
-    }
-    const safeId = String(u.id || u.emailOrMobile).replace(/[^a-zA-Z0-9_-]/g, '_');
-    return `railplus_passengers_${safeId}`;
-  }
-
-  function migrateLegacyPassengers(user) {
-    if (!user) return;
-    const safeId = String(user.id || user.emailOrMobile).replace(/[^a-zA-Z0-9_-]/g, '_');
-    const userKey = `railplus_passengers_${safeId}`;
-    try {
-      const oldLegacyData = localStorage.getItem('railplus_passengers');
-      if (oldLegacyData) {
-        const oldPassengers = JSON.parse(oldLegacyData);
-        if (Array.isArray(oldPassengers) && oldPassengers.length > 0) {
-          const existingUserPassengers = JSON.parse(localStorage.getItem(userKey) || '[]');
-          if (existingUserPassengers.length === 0) {
-            localStorage.setItem(userKey, JSON.stringify(oldPassengers));
-            syncPassengersToServer(user.id || user.emailOrMobile, oldPassengers);
-          }
-        }
-        // Remove common legacy key so it is never leaked or shared with other logins!
-        localStorage.removeItem('railplus_passengers');
-      }
-    } catch (_) {}
-  }
-
-  async function syncPassengersToServer(userId, list) {
-    if (!userId) return;
-    try {
-      await fetchLive('/api/user/master/passengers', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ userId, passengers: list })
-      });
-    } catch (_) {}
-  }
-
-  async function loadPassengersFromServer(userId) {
-    if (!userId) return;
-    try {
-      const res = await fetchLive(`/api/user/master/passengers?userId=${encodeURIComponent(userId)}`);
-      if (res && res.success && Array.isArray(res.passengers)) {
-        const key = getPassengerStorageKey();
-        if (key && res.passengers.length > 0) {
-          localStorage.setItem(key, JSON.stringify(res.passengers));
-          renderPassengerMasterList();
-          updateDashboardStats();
-        }
-      }
-    } catch (_) {}
-  }
-
-  function getSavedPassengers() {
-    const key = getPassengerStorageKey();
-    if (!key) return [];
-    try {
-      const data = localStorage.getItem(key);
-      return data ? JSON.parse(data) : [];
-    } catch (_) {
-      return [];
-    }
-  }
-
-  function savePassengerList(list) {
-    const u = getCurrentUser();
-    const key = getPassengerStorageKey();
-    if (!u || !key) {
-      alert('कृपया पहले लॉगिन करें। आपका पैसेंजर मास्टर आपके लॉगिन अकाउंट से सुरक्षित रहेगा।');
-      openLoginModal();
-      return false;
-    }
-    try {
-      localStorage.setItem(key, JSON.stringify(list));
-      updateDashboardStats();
-      syncPassengersToServer(u.id || u.emailOrMobile, list);
-      return true;
-    } catch (_) {
-      return false;
-    }
-  }
-
-  function renderPassengerMasterList() {
-    const listEl = $('saved-passengers-list') || $('passenger-master-list');
-    const u = getCurrentUser();
-
-    // Ensure status banner element exists
-    let statusEl = $('passenger-master-user-header');
-    if (!statusEl && listEl && listEl.parentNode) {
-      statusEl = document.createElement('div');
-      statusEl.id = 'passenger-master-user-header';
-      listEl.parentNode.insertBefore(statusEl, listEl);
-    }
-
-    if (!u) {
-      if (statusEl) {
-        statusEl.innerHTML = `
-          <div style="background:#fffbeb;border:1px solid #fde68a;border-radius:10px;padding:14px;margin-bottom:14px;text-align:center;">
-            <div style="font-size:1.3rem;margin-bottom:4px;">🔒</div>
-            <strong style="color:#92400e;display:block;font-size:0.95rem;margin-bottom:4px;">लॉगिन आवश्यक है (Login-Wise Private)</strong>
-            <p style="color:#b45309;font-size:0.8rem;margin:0 0 10px 0;">
-              पैसेंजर मास्टर अब प्रत्येक यूज़र के लॉगिन अकाउंट के अनुसार सुरक्षित है ताकि आपका डेटा दूसरों को न दिखे। कृपया अपने यात्रियों को सुरक्षित रखने के लिए लॉगिन करें।
-            </p>
-            <button type="button" id="btn-pm-prompt-login" class="submit-button" style="padding:6px 18px;font-size:0.82rem;background:#0284c7;display:inline-block;">
-              🔑 RailPlus में लॉगिन करें
-            </button>
-          </div>
-        `;
-        $('btn-pm-prompt-login')?.addEventListener('click', () => {
-          closePassengerModal();
-          openLoginModal();
-        });
-      }
-      if (listEl) {
-        listEl.innerHTML = '<p style="text-align:center;color:#64748b;padding:16px;font-size:0.85rem;">लॉगिन करने के बाद आपके पर्सनल मास्टर यात्री यहाँ दिखाई देंगे।</p>';
-      }
-      return;
-    }
-
-    // Logged in: show user-specific badge
-    if (statusEl) {
-      statusEl.innerHTML = `
-        <div style="background:#f0fdf4;border:1px solid #bbf7d0;border-radius:8px;padding:10px 14px;margin-bottom:14px;display:flex;justify-content:space-between;align-items:center;">
-          <div>
-            <div style="font-weight:700;color:#166534;font-size:0.9rem;">
-              👤 ${safe(u.name || 'User')} <span style="font-size:0.78rem;font-weight:normal;color:#15803d;">(${safe(u.emailOrMobile)})</span>
-            </div>
-            <div style="font-size:0.75rem;color:#15803d;">
-              🔒 पर्सनल पैसेंजर मास्टर (केवल आपके लॉगिन पर दिखाई देगा)
-            </div>
-          </div>
-          <span style="background:#dcfce7;color:#166534;font-size:0.72rem;font-weight:700;padding:3px 8px;border-radius:12px;border:1px solid #86efac;">
-            Login-Wise Active
-          </span>
-        </div>
-      `;
-    }
-
-    const passengers = getSavedPassengers();
-    if (!listEl) return;
-
-    if (passengers.length === 0) {
-      listEl.innerHTML = '<p style="text-align:center;color:#64748b;padding:20px;">No passengers saved in your account yet. Add your family or co-passengers above.</p>';
-      return;
-    }
-
-    listEl.innerHTML = passengers.map(p => {
-      const genderLabel = p.gender === 'F' ? 'Female (F)' : (p.gender === 'T' ? 'Transgender (T)' : 'Male (M)');
-      const isSenior = Number(p.age) >= 60;
-      return `
-        <div class="passenger-card" data-pax-id="${safe(p.id)}" style="display:flex;justify-content:space-between;align-items:center;background:#f8fafc;padding:12px 16px;border-radius:10px;border:1px solid #e2e8f0;margin-bottom:8px;">
-          <div>
-            <div style="font-weight:700;font-size:1rem;color:#0f294a;">
-              ${safe(p.name)} 
-              ${p.nickname ? `<span style="font-size:0.8rem;color:#64748b;font-weight:normal;">(${safe(p.nickname)})</span>` : ''}
-              ${isSenior ? '<span class="card-badge" style="background:#fef3c7;color:#92400e;font-size:0.65rem;margin-left:6px;">Senior Citizen</span>' : ''}
-            </div>
-            <div style="font-size:0.8rem;color:#475569;margin-top:2px;">
-              Age: ${safe(p.age)} • ${safe(genderLabel)} • Berth: ${safe(p.berth || 'No Preference')} • Food: ${safe(p.food || 'None')}
-              ${p.boarding ? `<span style="margin-left:6px;background:#e0f2fe;color:#0369a1;padding:1px 6px;border-radius:4px;font-size:0.75rem;">Boarding: ${safe(p.boarding)}</span>` : ''}
-            </div>
-          </div>
-          <div>
-            <button type="button" class="btn-delete-pax" data-id="${safe(p.id)}" style="background:#fee2e2;color:#b91c1c;border:none;padding:6px 12px;border-radius:6px;font-size:0.8rem;cursor:pointer;font-weight:600;">
-              Delete
-            </button>
-          </div>
-        </div>
-      `;
-    }).join('');
-
-    listEl.querySelectorAll('.btn-delete-pax').forEach(btn => {
-      btn.addEventListener('click', () => {
-        const id = btn.dataset.id;
-        deletePassengerMaster(id);
-      });
-    });
-  }
-
-  function deletePassengerMaster(id) {
-    const u = getCurrentUser();
-    const list = getSavedPassengers().filter(p => p.id !== id);
-    savePassengerList(list);
-    if (u && (u.id || u.emailOrMobile)) {
-      fetchLive(`/api/user/master/passengers?userId=${encodeURIComponent(u.id || u.emailOrMobile)}&id=${encodeURIComponent(id)}`, {
-        method: 'DELETE'
-      }).catch(() => {});
-    }
-    renderPassengerMasterList();
-  }
-
-  const pmForm = $('add-passenger-form') || $('passenger-master-form');
-  pmForm?.addEventListener('submit', (e) => {
-    e.preventDefault();
-    const u = getCurrentUser();
-    if (!u) {
-      alert('कृपया पहले लॉगिन करें। आपका पैसेंजर मास्टर आपके लॉगिन अकाउंट से जुड़ेगा ताकि कोई दूसरा इसे न देख सके।');
-      closePassengerModal();
-      openLoginModal();
-      return;
-    }
-
-    const name = ($('pm-name')?.value || '').trim();
-    const age = Number($('pm-age')?.value || 0);
-    const gender = $('pm-gender')?.value || 'M';
-    const berth = $('pm-berth')?.value || 'No Preference';
-    const food = $('pm-food')?.value || 'Veg';
-    const nickname = ($('pm-nickname')?.value || '').trim();
-    const boarding = ($('pm-boarding')?.value || '').trim().toUpperCase();
-
-    if (!name || name.length < 2) {
-      alert('Please enter a valid passenger name.');
-      return;
-    }
-    if (!age || age < 1 || age > 125) {
-      alert('Please enter a valid passenger age (1-125).');
-      return;
-    }
-
-    const currentList = getSavedPassengers();
-    const exists = currentList.some(p => p.name.toLowerCase() === name.toLowerCase() && Number(p.age) === age);
-    if (exists) {
-      alert('A passenger with this name and age is already saved in your account.');
-      return;
-    }
-
-    const newPax = {
-      id: 'pax_' + Date.now(),
-      name,
-      age,
-      gender,
-      berth,
-      food,
-      nickname,
-      boarding: boarding || null,
-      createdAt: new Date().toISOString()
-    };
-
-    currentList.push(newPax);
-    savePassengerList(currentList);
-    pmForm.reset();
-    renderPassengerMasterList();
-  });
-
-  // Wire Passenger Master Modal Open/Close
-  function openPassengerModal() {
-    renderPassengerMasterList();
-    const modal = $('passenger-master-modal');
-    if (modal) modal.hidden = false;
-  }
-  function closePassengerModal() {
-    const modal = $('passenger-master-modal');
-    if (modal) modal.hidden = true;
-  }
-  $('shortcut-passenger-master')?.addEventListener('click', openPassengerModal);
+  // Quick Shortcuts (No login / no saved passenger master)
   $('shortcut-saved-journeys')?.addEventListener('click', openJourneysModal);
   $('shortcut-booking-history')?.addEventListener('click', openDashboardModal);
   $('shortcut-pnr-status')?.addEventListener('click', () => {
     switchTab('pnr');
     $('pnr-input')?.focus();
-  });
-
-  $('nav-btn-passengers')?.addEventListener('click', openPassengerModal);
-  $('btn-shortcut-passengers')?.addEventListener('click', openPassengerModal);
-  $('dash-menu-passengers')?.addEventListener('click', () => { closeDashboardModal(); openPassengerModal(); });
-  $('btn-close-passenger-modal')?.addEventListener('click', closePassengerModal);
-  $('passenger-master-modal')?.addEventListener('click', (e) => {
-    if (e.target === $('passenger-master-modal')) closePassengerModal();
   });
 
   // ==========================================================================
@@ -3125,221 +2876,37 @@
   });
 
   // ==========================================================================
-  // RAILPLUS USER AUTHENTICATION & LOGIN (Paytm-Style)
+  // SECURITY CHALLENGE (Booking Assistance Anti-Bot Check)
   // ==========================================================================
-  const USER_PROFILE_KEY = 'RAILPLUS_USER_PROFILE';
-  let activeLoginChallengeToken = '';
   let activeBookingChallengeToken = '';
 
-  function getUserProfile() {
-    try {
-      const raw = localStorage.getItem(USER_PROFILE_KEY);
-      return raw ? JSON.parse(raw) : null;
-    } catch {
-      return null;
-    }
-  }
-
-  function saveUserProfile(profile) {
-    if (!profile) {
-      localStorage.removeItem(USER_PROFILE_KEY);
-    } else {
-      localStorage.setItem(USER_PROFILE_KEY, JSON.stringify(profile));
-    }
-    updateUserProfileUI();
-  }
-
-  function updateUserProfileUI() {
-    const u = getUserProfile();
-    const label = $('header-user-label');
-    const avatar = $('header-user-avatar');
-    const lang = localStorage.getItem('railplus_lang') || 'en';
-    if (u && label) {
-      const display = u.name ? u.name.split(' ')[0] : (u.emailOrMobile ? u.emailOrMobile.slice(-4) : 'User');
-      label.textContent = display;
-      if (avatar) avatar.textContent = '✅';
-    } else if (label) {
-      label.textContent = lang === 'hi' ? 'लॉगिन' : (lang === 'hinglish' ? 'Login' : 'Login');
-      if (avatar) avatar.textContent = '👤';
-    }
-  }
-
-  async function fetchChallenge(context = 'login') {
+  async function fetchChallenge(context = 'booking') {
+    if (context !== 'booking') return;
     try {
       const res = await fetchLive('/api/challenge');
       if (res && res.token) {
-        if (context === 'login') {
-          activeLoginChallengeToken = res.token;
-          if ($('login-challenge-display')) $('login-challenge-display').textContent = res.display;
-          if ($('login-challenge-answer')) $('login-challenge-answer').value = '';
-        } else {
-          activeBookingChallengeToken = res.token;
-          if ($('booking-challenge-display')) $('booking-challenge-display').textContent = res.display;
-          if ($('booking-challenge-answer')) $('booking-challenge-answer').value = '';
-          if ($('challenge-status-badge')) {
-            $('challenge-status-badge').textContent = 'Solve math challenge';
-            $('challenge-status-badge').style.color = '#0284c7';
-          }
+        activeBookingChallengeToken = res.token;
+        if ($('booking-challenge-display')) $('booking-challenge-display').textContent = res.display;
+        if ($('booking-challenge-answer')) $('booking-challenge-answer').value = '';
+        if ($('challenge-status-badge')) {
+          $('challenge-status-badge').textContent = 'Solve math challenge';
+          $('challenge-status-badge').style.color = '#0284c7';
         }
       }
     } catch (_) {}
   }
 
-  function openLoginModal() {
-    const modal = $('railplus-login-modal');
-    if (!modal) return;
-    modal.hidden = false;
-    modal.style.display = 'flex';
-    const u = getUserProfile();
-    if (u) {
-      if ($('login-identifier-input')) $('login-identifier-input').value = u.emailOrMobile || '';
-      if ($('login-name-input')) $('login-name-input').value = u.name || '';
-      if ($('login-irctc-username')) $('login-irctc-username').value = u.irctcUsername || '';
-    }
-    fetchChallenge('login');
-  }
-
-  function closeLoginModal() {
-    const modal = $('railplus-login-modal');
-    if (!modal) return;
-    modal.hidden = true;
-    modal.style.display = 'none';
-    if ($('login-error-msg')) $('login-error-msg').style.display = 'none';
-  }
-
-  $('btn-header-login')?.addEventListener('click', () => {
-    const u = getUserProfile();
-    if (u) {
-      openDashboardModal();
-    } else {
-      openLoginModal();
-    }
-  });
-
-  $('btn-close-login-modal')?.addEventListener('click', closeLoginModal);
-  $('railplus-login-modal')?.addEventListener('click', (e) => {
-    if (e.target === $('railplus-login-modal')) closeLoginModal();
-  });
-
-  $('railplus-login-form')?.addEventListener('submit', async (e) => {
-    e.preventDefault();
-    const errMsgEl = $('login-error-msg');
-    if (errMsgEl) errMsgEl.style.display = 'none';
-
-    const identifier = ($('login-identifier-input')?.value || '').trim();
-    const name = ($('login-name-input')?.value || '').trim();
-    const irctcUser = ($('login-irctc-username')?.value || '').trim();
-    const ans = ($('login-challenge-answer')?.value || '').trim();
-
-    if (!identifier) {
-      if (errMsgEl) { errMsgEl.textContent = 'Please enter mobile or email.'; errMsgEl.style.display = 'block'; }
-      return;
-    }
-    if (!ans) {
-      if (errMsgEl) { errMsgEl.textContent = 'Please answer the security math question.'; errMsgEl.style.display = 'block'; }
-      return;
-    }
-
-    try {
-      // 1. Verify challenge
-      const vRes = await fetchLive('/api/challenge/verify', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ token: activeLoginChallengeToken, answer: ans })
-      });
-      if (!vRes?.verified) {
-        throw new Error('Incorrect security math answer. Please try again.');
-      }
-
-      // 2. Perform safe login (IRCTC username only, NO password)
-      const loginRes = await fetchLive('/api/auth/login', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({
-          emailOrMobile: identifier,
-          name: name || undefined,
-          irctcUsername: irctcUser || undefined
-        })
-      });
-
-      if (loginRes?.success && loginRes?.user) {
-        saveUserProfile(loginRes.user);
-        migrateLegacyPassengers(loginRes.user);
-        await loadPassengersFromServer(loginRes.user.id || loginRes.user.emailOrMobile);
-        renderPassengerMasterList();
-        updateDashboardStats();
-        closeLoginModal();
-        notify('Logged in successfully! Your profile & IRCTC ID are ready for fast booking.');
-      } else {
-        throw new Error(loginRes?.message || 'Login failed');
-      }
-    } catch (err) {
-      if (errMsgEl) {
-        errMsgEl.textContent = err.message || 'Login failed. Please try again.';
-        errMsgEl.style.display = 'block';
-      }
-      fetchChallenge('login');
-    }
-  });
-
   // ==========================================================================
-  // USER DASHBOARD MODAL
+  // QUICK TOOLS & MENU MODAL
   // ==========================================================================
   function updateDashboardStats() {
-    const paxCount = getSavedPassengers().length;
     const routesCount = getSavedJourneys().length;
     const bookingCount = getBookingHistory().length;
-    const u = getUserProfile();
 
-    const elPax = $('stat-passengers-count') || $('dash-stat-passengers');
     const elRoutes = $('stat-journeys-count') || $('dash-stat-routes');
     const elBookings = $('stat-bookings-count') || $('dash-stat-bookings');
-    if (elPax) elPax.textContent = String(paxCount);
     if (elRoutes) elRoutes.textContent = String(routesCount);
     if (elBookings) elBookings.textContent = String(bookingCount);
-
-    let profileBox = $('dashboard-user-profile-banner');
-    if (!profileBox) {
-      profileBox = document.createElement('div');
-      profileBox.id = 'dashboard-user-profile-banner';
-      profileBox.style.cssText = 'background:var(--bg-card-subtle);border:1px solid var(--border-light);border-radius:10px;padding:12px 16px;margin-bottom:14px;display:flex;justify-content:space-between;align-items:center;';
-      const statsGrid = document.querySelector('.dashboard-grid-stats');
-      if (statsGrid && statsGrid.parentNode) {
-        statsGrid.parentNode.insertBefore(profileBox, statsGrid);
-      }
-    }
-
-    if (u) {
-      profileBox.innerHTML = `
-        <div>
-          <div style="font-weight:700;color:var(--text-main);font-size:0.95rem;">👤 ${safe(u.name || u.emailOrMobile)}</div>
-          <div style="font-size:0.75rem;color:var(--text-muted);">${safe(u.emailOrMobile)} ${u.irctcUsername ? `• IRCTC ID: <strong style="color:#0284c7;">${safe(u.irctcUsername)}</strong>` : '• IRCTC ID: None'}</div>
-        </div>
-        <div style="display:flex;gap:6px;">
-          <button type="button" id="btn-dash-edit-profile" style="background:#f1f5f9;border:1px solid #cbd5e1;border-radius:6px;padding:4px 10px;font-size:0.75rem;cursor:pointer;font-weight:600;">Edit</button>
-          <button type="button" id="btn-dash-logout" style="background:#fee2e2;color:#b91c1c;border:none;border-radius:6px;padding:4px 10px;font-size:0.75rem;cursor:pointer;font-weight:600;">Logout</button>
-        </div>
-      `;
-      $('btn-dash-edit-profile')?.addEventListener('click', () => { closeDashboardModal(); openLoginModal(); });
-      $('btn-dash-logout')?.addEventListener('click', () => {
-        if (confirm('Logout from RailPlus?')) {
-          saveUserProfile(null);
-          renderPassengerMasterList();
-          updateDashboardStats();
-          closeDashboardModal();
-          notify('Logged out successfully.');
-        }
-      });
-    } else {
-      profileBox.innerHTML = `
-        <div>
-          <div style="font-weight:700;color:var(--text-main);font-size:0.9rem;">Sign in to save IRCTC ID &amp; sync passengers</div>
-          <div style="font-size:0.72rem;color:var(--text-muted);">Paytm-style fast 1-click booking handoff</div>
-        </div>
-        <button type="button" id="btn-dash-login-now" class="btn-search-saved-route" style="padding:5px 14px;font-size:0.78rem;">Login</button>
-      `;
-      $('btn-dash-login-now')?.addEventListener('click', () => { closeDashboardModal(); openLoginModal(); });
-    }
   }
 
   function openDashboardModal() {
@@ -3372,19 +2939,11 @@
   });
 
   $('dash-menu-clear')?.addEventListener('click', () => {
-    if (confirm('Are you sure you want to clear all your saved passengers, routes, and history? This cannot be undone.')) {
-      const pKey = getPassengerStorageKey();
-      if (pKey) localStorage.removeItem(pKey);
-      localStorage.removeItem('railplus_passengers');
-      const u = getCurrentUser();
-      if (u && (u.id || u.emailOrMobile)) {
-        syncPassengersToServer(u.id || u.emailOrMobile, []);
-      }
+    if (confirm('Clear local saved routes and lookup history? This cannot be undone.')) {
       localStorage.removeItem(JOURNEYS_STORAGE_KEY);
       localStorage.removeItem('railplus_booking_history');
-      renderPassengerMasterList();
       updateDashboardStats();
-      alert('All local saved data cleared successfully.');
+      alert('Local saved data cleared successfully.');
     }
   });
 
@@ -3503,49 +3062,32 @@
 
   function renderBookingPassengerCheckboxes() {
     const listEl = $('booking-passenger-selection-list') || $('booking-pax-list');
-    if (!listEl) return;
-    const saved = getSavedPassengers();
+    if (!listEl || !activeBooking) return;
+    const tripPax = activeBooking.selectedPassengers || [];
 
-    if (saved.length === 0) {
-      const u = getCurrentUser();
-      listEl.innerHTML = u
-        ? '<p style="color:#64748b;font-size:0.9rem;padding:10px 0;">No saved passengers in your account yet. Click "+ Quick Add" below to add a passenger.</p>'
-        : '<p style="color:#64748b;font-size:0.9rem;padding:10px 0;">No saved passengers found. <button type="button" id="btn-booking-pax-login" style="background:none;border:none;color:#0284c7;text-decoration:underline;cursor:pointer;font-weight:600;padding:0;">Login</button> to load your personal Passenger Master, or click "+ Quick Add" below.</p>';
-      $('btn-booking-pax-login')?.addEventListener('click', () => {
-        closeBookingModal();
-        openLoginModal();
-      });
+    if (tripPax.length === 0) {
+      listEl.innerHTML = '<p style="color:#64748b;font-size:0.86rem;padding:8px 0;">No login or master save needed. Click <strong>"+ Add Passenger"</strong> to optionally add details just to copy for IRCTC, or click <strong>"Continue to Review"</strong> directly.</p>';
       return;
     }
 
-    listEl.innerHTML = saved.map(p => {
-      const isChecked = activeBooking.selectedPassengers.some(sp => sp.id === p.id);
-      return `
-        <label class="booking-pax-item" style="display:flex;align-items:center;gap:12px;padding:10px 14px;background:#f8fafc;border-radius:8px;border:1px solid #cbd5e1;cursor:pointer;margin-bottom:8px;">
-          <input type="checkbox" class="cb-booking-pax" value="${safe(p.id)}" ${isChecked ? 'checked' : ''} style="width:18px;height:18px;" />
-          <div style="flex:1;">
-            <div style="font-weight:700;color:#0f294a;font-size:0.95rem;">
-              ${safe(p.name)} <span style="font-size:0.8rem;color:#64748b;">(${safe(p.age)} yrs, ${safe(p.gender)})</span>
-            </div>
-            <div style="font-size:0.75rem;color:#475569;">
-              Pref: ${safe(p.berth || 'No Preference')} • Food: ${safe(p.food || 'None')}
-            </div>
+    listEl.innerHTML = tripPax.map(p => `
+      <div class="booking-pax-item" style="display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px 14px;background:#f8fafc;border-radius:8px;border:1px solid #cbd5e1;margin-bottom:8px;">
+        <div style="flex:1;">
+          <div style="font-weight:700;color:#0f294a;font-size:0.95rem;">
+            ${safe(p.name)} <span style="font-size:0.8rem;color:#64748b;">(${safe(p.age)} yrs, ${safe(p.gender)})</span>
           </div>
-        </label>
-      `;
-    }).join('');
+          <div style="font-size:0.75rem;color:#475569;">
+            Pref: ${safe(p.berth || 'No Preference')} • Food: ${safe(p.food || 'None')}${p.boarding ? ` • Boarding: ${safe(p.boarding)}` : ''}
+          </div>
+        </div>
+        <button type="button" class="btn-remove-trip-pax" data-id="${safe(p.id)}" style="background:#fee2e2;color:#b91c1c;border:none;border-radius:6px;padding:4px 10px;font-size:0.75rem;cursor:pointer;font-weight:600;">Remove</button>
+      </div>
+    `).join('');
 
-    listEl.querySelectorAll('.cb-booking-pax').forEach(cb => {
-      cb.addEventListener('change', () => {
-        const pId = cb.value;
-        const paxObj = saved.find(p => p.id === pId);
-        if (cb.checked) {
-          if (!activeBooking.selectedPassengers.some(p => p.id === pId)) {
-            activeBooking.selectedPassengers.push(paxObj);
-          }
-        } else {
-          activeBooking.selectedPassengers = activeBooking.selectedPassengers.filter(p => p.id !== pId);
-        }
+    listEl.querySelectorAll('.btn-remove-trip-pax').forEach(btn => {
+      btn.addEventListener('click', () => {
+        activeBooking.selectedPassengers = activeBooking.selectedPassengers.filter(p => p.id !== btn.dataset.id);
+        renderBookingPassengerCheckboxes();
       });
     });
   }
@@ -3555,26 +3097,27 @@
     if (!reviewEl || !activeBooking) return;
 
     const count = activeBooking.selectedPassengers.length;
-    const estFare = activeBooking.farePerPax > 0 ? (activeBooking.farePerPax * count) : null;
-    const u = getUserProfile();
+    const estFare = (activeBooking.farePerPax > 0 && count > 0) ? (activeBooking.farePerPax * count) : null;
 
     reviewEl.innerHTML = `
       <div style="background:#fff;border:1px solid #e2e8f0;border-radius:10px;padding:16px;">
-        <h4 style="margin:0 0 12px 0;color:#0f294a;font-size:1.05rem;">Journey & Passenger Review</h4>
+        <h4 style="margin:0 0 12px 0;color:#0f294a;font-size:1.05rem;">Journey Review</h4>
         <div style="font-size:0.9rem;line-height:1.6;color:#334155;margin-bottom:14px;">
           <div>Train: <strong>${safe(activeBooking.trainNumber)} — ${safe(activeBooking.trainName)}</strong></div>
           <div>From: <strong>${safe(activeBooking.fromCode)}</strong> ➔ To: <strong>${safe(activeBooking.toCode)}</strong></div>
           <div>Date: <strong>${safe(formatToDDMMYYYY(activeBooking.date))}</strong> • Class: <strong>${safe(activeBooking.cls)}</strong></div>
           <div>Quota: <strong>${safe(activeBooking.quota)}</strong></div>
         </div>
-        <h5 style="margin:12px 0 6px 0;color:#0f294a;">Passengers (${count}):</h5>
-        <div style="background:#f8fafc;padding:10px;border-radius:6px;margin-bottom:12px;">
-          ${activeBooking.selectedPassengers.map((p, idx) => `
-            <div style="font-size:0.85rem;padding:4px 0;border-bottom:1px dashed #e2e8f0;">
-              ${idx + 1}. <strong>${safe(p.name)}</strong> (${safe(p.age)}, ${safe(p.gender)}) — Berth: ${safe(p.berth || 'None')}, Food: ${safe(p.food || 'None')}${p.boarding ? `, Boarding: ${safe(p.boarding)}` : ''}
-            </div>
-          `).join('')}
-        </div>
+        ${count > 0 ? `
+          <h5 style="margin:12px 0 6px 0;color:#0f294a;">Trip Passengers (${count}, not saved):</h5>
+          <div style="background:#f8fafc;padding:10px;border-radius:6px;margin-bottom:12px;">
+            ${activeBooking.selectedPassengers.map((p, idx) => `
+              <div style="font-size:0.85rem;padding:4px 0;border-bottom:1px dashed #e2e8f0;">
+                ${idx + 1}. <strong>${safe(p.name)}</strong> (${safe(p.age)}, ${safe(p.gender)}) — Berth: ${safe(p.berth || 'None')}, Food: ${safe(p.food || 'None')}${p.boarding ? `, Boarding: ${safe(p.boarding)}` : ''}
+              </div>
+            `).join('')}
+          </div>
+        ` : ''}
         ${estFare ? `
           <div style="display:flex;justify-content:space-between;align-items:center;padding:10px 0;border-top:1px solid #cbd5e1;font-weight:700;color:#0f294a;">
             <span>Estimated Total Fare (${count} Pax):</span>
@@ -3584,18 +3127,11 @@
       </div>
     `;
 
-    // Display saved IRCTC user ID
-    const irctcUserEl = $('booking-review-irctc-user');
-    if (irctcUserEl) {
-      irctcUserEl.textContent = u?.irctcUsername ? u.irctcUsername : 'Not set (Optional)';
-      irctcUserEl.style.color = u?.irctcUsername ? '#0369a1' : '#64748b';
-    }
-
     // Load server-validated math challenge for human verification
     fetchChallenge('booking');
   }
 
-  // Quick Add Passenger inside Booking Modal
+  // Quick Add Passenger inside Booking Modal (In-memory for this trip only; no login/save)
   $('btn-quick-add-pax')?.addEventListener('click', () => {
     const qForm = $('quick-add-pax-box') || $('booking-quick-add-form');
     if (qForm) qForm.style.display = 'block';
@@ -3620,6 +3156,10 @@
       alert('Please enter a valid age (1-125).');
       return;
     }
+    if (activeBooking && activeBooking.selectedPassengers.length >= 6) {
+      alert('Maximum 6 passengers allowed per Indian Railways booking.');
+      return;
+    }
 
     const newPax = {
       id: 'pax_' + Date.now(),
@@ -3631,14 +3171,7 @@
       boarding: boarding || ''
     };
 
-    const u = getCurrentUser();
-    if (u) {
-      const saved = getSavedPassengers();
-      saved.push(newPax);
-      savePassengerList(saved);
-    }
-
-    if (activeBooking && !activeBooking.selectedPassengers.some(p => p.id === newPax.id)) {
+    if (activeBooking) {
       activeBooking.selectedPassengers.push(newPax);
     }
 
@@ -3674,40 +3207,15 @@
     }
   });
 
-  // Quick edit IRCTC username in booking review
-  $('btn-edit-irctc-username')?.addEventListener('click', () => {
-    const u = getUserProfile() || { emailOrMobile: 'Guest Traveler', name: 'Guest' };
-    const curr = u.irctcUsername || '';
-    const entered = prompt('Enter your IRCTC User ID (Username only, NEVER enter password):', curr);
-    if (entered !== null) {
-      const clean = entered.trim();
-      if (clean && !/^[a-zA-Z0-9_]{3,30}$/.test(clean)) {
-        alert('Invalid IRCTC Username. Must be 3-30 letters/numbers with no spaces.');
-        return;
-      }
-      u.irctcUsername = clean || null;
-      saveUserProfile(u);
-      const irctcUserEl = $('booking-review-irctc-user');
-      if (irctcUserEl) {
-        irctcUserEl.textContent = u.irctcUsername ? u.irctcUsername : 'Not set (Optional)';
-        irctcUserEl.style.color = u.irctcUsername ? '#0369a1' : '#64748b';
-      }
-    }
-  });
-
-  // Step Navigation in Booking Modal
+  // Step Navigation in Booking Modal (no login or passenger requirement)
   $('btn-booking-proceed')?.addEventListener('click', () => {
-    if (!activeBooking.selectedPassengers || activeBooking.selectedPassengers.length === 0) {
-      alert('Please select at least one passenger to continue.');
-      return;
-    }
+    if (!activeBooking) return;
     if (activeBooking.selectedPassengers.length > 6) {
       alert('Maximum 6 passengers allowed per Indian Railways booking.');
       return;
     }
     activeBookingStep = 3;
     renderBookingStep();
-    // Save to booking records
     saveBookingRecord({
       id: 'book_' + Date.now(),
       trainNumber: activeBooking.trainNumber,
@@ -3728,25 +3236,25 @@
 
   // Copy Complete Journey Details to Clipboard for fast IRCTC pasting
   $('btn-copy-pax-clipboard')?.addEventListener('click', async () => {
-    if (!activeBooking || !activeBooking.selectedPassengers.length) return;
-    const u = getUserProfile();
+    if (!activeBooking) return;
     const count = activeBooking.selectedPassengers.length;
-    const estFare = activeBooking.farePerPax > 0 ? (activeBooking.farePerPax * count) : null;
+    const estFare = (activeBooking.farePerPax > 0 && count > 0) ? (activeBooking.farePerPax * count) : null;
 
     const summaryLines = [
       '==========================================',
-      '       RAILPLUS SMART BOOKING SUMMARY     ',
+      '       RAILPLUS JOURNEY SUMMARY           ',
       '==========================================',
       `Train: ${activeBooking.trainNumber} — ${activeBooking.trainName}`,
       `Route: ${activeBooking.fromCode} ➔ ${activeBooking.toCode}`,
       `Date: ${formatToDDMMYYYY(activeBooking.date)} | Class: ${activeBooking.cls} | Quota: ${activeBooking.quota}`,
       estFare ? `Estimated Fare: ₹${estFare} (${count} Pax)` : '',
-      `IRCTC User ID: ${u?.irctcUsername || 'Not specified'}`,
-      '------------------------------------------',
-      'PASSENGERS:',
-      ...activeBooking.selectedPassengers.map((p, i) => 
-        `${i + 1}. ${p.name} (Age: ${p.age}, ${p.gender}) | Berth: ${p.berth || 'No Preference'} | Food: ${p.food || 'None'}${p.boarding ? ' | Boarding: ' + p.boarding : ''}`
-      ),
+      ...(count > 0 ? [
+        '------------------------------------------',
+        'PASSENGERS:',
+        ...activeBooking.selectedPassengers.map((p, i) =>
+          `${i + 1}. ${p.name} (Age: ${p.age}, ${p.gender}) | Berth: ${p.berth || 'No Preference'} | Food: ${p.food || 'None'}${p.boarding ? ' | Boarding: ' + p.boarding : ''}`
+        )
+      ] : []),
       '------------------------------------------',
       'Complete booking and payment directly on https://www.irctc.co.in',
       '=========================================='
@@ -4004,12 +3512,5 @@
     $('btn-theme-toggle')?.click();
   });
 
-  // Initialize Paytm-style user profile UI
-  updateUserProfileUI();
-  const initUser = getUserProfile();
-  if (initUser) {
-    migrateLegacyPassengers(initUser);
-    loadPassengersFromServer(initUser.id || initUser.emailOrMobile);
-  }
-
+  updateDashboardStats();
 })();
