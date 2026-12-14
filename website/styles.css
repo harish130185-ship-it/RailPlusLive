@@ -3589,6 +3589,7 @@ a:hover {
   top: 0 !important;
   z-index: 999 !important;
   width: 100% !important;
+  padding: 0 !important;
   box-shadow: 0 2px 8px rgba(0, 0, 0, 0.25) !important;
 }
 
@@ -3596,8 +3597,8 @@ a:hover {
   display: flex !important;
   align-items: center !important;
   justify-content: space-between !important;
-  gap: 12px !important;
-  max-width: 1200px !important;
+  gap: 16px !important;
+  max-width: 1040px !important;
   width: 100% !important;
   margin: 0 auto !important;
   padding: 8px 16px !important;
@@ -3663,7 +3664,7 @@ a:hover {
   display: flex !important;
   align-items: center !important;
   justify-content: center !important;
-  gap: 8px !important;
+  gap: 6px !important;
   flex-shrink: 0 !important;
 }
 
@@ -3702,26 +3703,26 @@ a:hover {
   flex-shrink: 0 !important;
 }
 
-/* Tablet & Smaller Desktop Responsive Spacing (769px to 1150px) */
-@media (max-width: 1150px) and (min-width: 769px) {
+/* Tablet & Smaller Desktop Responsive Spacing (769px to 1080px) */
+@media (max-width: 1080px) and (min-width: 769px) {
   .header-inner, .header-container {
-    padding: 8px 10px !important;
-    gap: 8px !important;
+    padding: 8px 14px !important;
+    gap: 10px !important;
   }
   .brand-subtitle {
     display: none !important;
   }
   .nav-link-btn, .nav-item, .nav-item-btn {
-    padding: 5px 8px !important;
-    font-size: 0.78rem !important;
-    gap: 4px !important;
+    padding: 5px 9px !important;
+    font-size: 0.8rem !important;
+    gap: 5px !important;
   }
   .header-actions {
     gap: 6px !important;
   }
   .header-install-action, .header-install-btn {
-    padding: 0 8px !important;
-    font-size: 0.75rem !important;
+    padding: 0 9px !important;
+    font-size: 0.78rem !important;
   }
 }
 
