@@ -16,7 +16,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Sans+Devanagari:wght@400;500;600;700&display=swap" rel="stylesheet">
 
-  <link rel="stylesheet" href="/styles.css?v=25.0" />
+  <link rel="stylesheet" href="/styles.css?v=26.0" />
 </head>
 <body>
 
@@ -48,11 +48,11 @@
               </div>
             </div>
             <p class="install-option-desc" data-i18n="install_option_apk_desc">
-              Download the official Android APK directly. Fast installation for all Android smartphones.
+              Download the RailPlus Android APK directly. Fast installation for all Android smartphones.
             </p>
             <a href="/railplus.apk" download="railplus.apk" id="btn-download-apk" class="install-action-btn btn-apk">
               <span>📥</span>
-              <span data-i18n="install_btn_apk">Download APK (v1.0.2)</span>
+              <span data-i18n="install_btn_apk">Download APK (v1.0.3)</span>
             </a>
           </div>
 
@@ -172,23 +172,27 @@
     </div>
   </header>
 
-  <!-- Mobile Primary Navigation Bar (Compact App Bar for 320px - 768px, Zero Horizontal Scroll) -->
+  <!-- Mobile Primary Navigation Bar (Compact 5-Tab App Bar for 320px - 768px, Zero Horizontal Scroll) -->
   <nav class="mobile-primary-nav" id="mobile-primary-nav" aria-label="Mobile Quick Navigation">
     <button type="button" class="mobile-nav-btn" data-tab="route" id="mob-nav-route">
       <span class="mob-nav-icon">🚆</span>
-      <span class="mob-nav-label" data-i18n="nav_train_search">Train Search</span>
+      <span class="mob-nav-label" data-i18n="mob_tab_route">Trains</span>
     </button>
     <button type="button" class="mobile-nav-btn active" data-tab="pnr" id="mob-nav-pnr">
       <span class="mob-nav-icon">🎫</span>
-      <span class="mob-nav-label" data-i18n="nav_pnr">PNR Status</span>
+      <span class="mob-nav-label" data-i18n="mob_tab_pnr">PNR</span>
     </button>
     <button type="button" class="mobile-nav-btn" data-tab="train" id="mob-nav-live">
       <span class="mob-nav-icon">📍</span>
-      <span class="mob-nav-label" data-i18n="nav_live">Live Status</span>
+      <span class="mob-nav-label" data-i18n="mob_tab_live">Live</span>
     </button>
     <button type="button" class="mobile-nav-btn" data-tab="seats" id="mob-nav-seats">
       <span class="mob-nav-icon">💺</span>
-      <span class="mob-nav-label" data-i18n="tab_seats">Seats / Book</span>
+      <span class="mob-nav-label" data-i18n="mob_tab_seats">Seats</span>
+    </button>
+    <button type="button" class="mobile-nav-btn" data-tab="fare" id="mob-nav-fare">
+      <span class="mob-nav-icon">💰</span>
+      <span class="mob-nav-label" data-i18n="mob_tab_fare">Fare</span>
     </button>
   </nav>
 
@@ -229,8 +233,8 @@
             <div id="panel-pnr" class="tab-panel active" role="tabpanel" aria-labelledby="tab-pnr">
               <form id="pnr-form" class="search-form" novalidate>
                 <div class="panel-intro-header">
-                  <h3>Check Passenger Name Record (PNR) Status</h3>
-                  <p>Get real-time railway confirmation status, coach, berth, and final chart preparation details.</p>
+                  <h3 data-i18n="pnr_panel_title">Check Passenger Name Record (PNR) Status</h3>
+                  <p data-i18n="pnr_panel_desc">Get real-time railway confirmation status, coach, berth, and final chart preparation details.</p>
                 </div>
 
                 <div class="form-group-row">
@@ -252,7 +256,7 @@
                         required 
                         style="font-size:1.15rem;font-weight:700;letter-spacing:1px;padding-right:80px;"
                       />
-                      <button type="button" id="paste-pnr" class="paste-action" title="Paste from clipboard">
+                      <button type="button" id="paste-pnr" class="paste-action" title="Paste from clipboard" data-i18n="btn_paste">
                         Paste
                       </button>
                     </div>
@@ -274,7 +278,7 @@
               <form id="route-form" class="search-form" novalidate>
                 <div class="panel-intro-header">
                   <h3 data-i18n="hero_booking_title">Search &amp; Book Trains</h3>
-                  <p>Search all direct trains between stations, check real-time availability, and proceed to booking.</p>
+                  <p data-i18n="route_panel_desc">Search all direct trains between stations, check real-time availability, and proceed to booking.</p>
                 </div>
 
                 <div class="station-row-wrapper">
@@ -400,7 +404,7 @@
               <form id="seats-form" class="search-form" novalidate>
                 <div class="panel-intro-header">
                   <h3 data-i18n="tab_seats">Check Seat Availability</h3>
-                  <p>View confirmed, RAC, and waiting list seats across Sleeper and AC classes.</p>
+                  <p data-i18n="seats_panel_desc">View confirmed, RAC, and waiting list seats across Sleeper and AC classes.</p>
                 </div>
 
                 <div class="station-row-wrapper">
@@ -522,7 +526,7 @@
               <form id="train-form" class="search-form" novalidate>
                 <div class="panel-intro-header">
                   <h3 data-i18n="tab_live">Live Train Running Status</h3>
-                  <p>Track exact train location, delay in minutes, platform number, and upcoming station stops.</p>
+                  <p data-i18n="live_panel_desc">Track exact train location, delay in minutes, platform number, and upcoming station stops.</p>
                 </div>
 
                 <div class="form-group-row">
@@ -572,7 +576,7 @@
               <form id="fare-form" class="search-form" novalidate>
                 <div class="panel-intro-header">
                   <h3 data-i18n="tab_fare">Train Fare Table &amp; Breakdown</h3>
-                  <p>Detailed fare breakdown including base fare, reservation fee, and superfast charges.</p>
+                  <p data-i18n="fare_panel_desc">Detailed fare breakdown including base fare, reservation fee, and superfast charges.</p>
                 </div>
 
                 <div class="form-group-row">
@@ -718,7 +722,7 @@
               <li data-i18n="info_first_chart">First Chart: Prepared approx. 4 hours prior to train departure.</li>
               <li data-i18n="info_second_chart">Final Chart: Prepared ~30 minutes prior from charting station.</li>
               <li data-i18n="info_helpline">Railway Helpline: Dial 139 for 24x7 security &amp; medical assistance.</li>
-              <li data-i18n="info_official">Authorized Partner: Prepares journey details and hands off to IRCTC portal.</li>
+              <li data-i18n="info_official">Independent Travel Helper: Not affiliated with Indian Railways or IRCTC. Prepares details &amp; opens the official IRCTC portal for booking.</li>
             </ul>
           </div>
         </div>
@@ -1122,7 +1126,7 @@
     </div>
   </footer>
 
-  <script src="/config.js?v=24.0"></script>
-  <script src="/app.js?v=24.0"></script>
+  <script src="/config.js?v=26.0"></script>
+  <script src="/app.js?v=26.0"></script>
 </body>
 </html>

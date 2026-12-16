@@ -1262,17 +1262,72 @@ a:hover {
 .input-wrapper {
   display: flex;
   align-items: center;
-  background: #ffffff;
+  background: var(--bg-input, #ffffff);
   border: 1.5px solid var(--border-light);
   border-radius: 8px;
   height: 46px;
   padding: 0 12px;
-  transition: border-color 0.15s ease, box-shadow 0.15s ease;
+  transition: border-color 0.15s ease, box-shadow 0.15s ease, background-color 0.15s ease;
 }
 
 .input-wrapper:focus-within {
-  border-color: #0f294a;
-  box-shadow: 0 0 0 3px rgba(15, 41, 74, 0.12);
+  border-color: var(--border-focus, #0f294a);
+  box-shadow: 0 0 0 3px rgba(234, 88, 12, 0.16);
+}
+
+[data-theme="dark"] .input-wrapper {
+  background: #1a2744;
+  border-color: #334155;
+}
+
+[data-theme="dark"] .input-wrapper input,
+[data-theme="dark"] .input-wrapper select {
+  color: #f8fafc;
+}
+
+[data-theme="dark"] .input-wrapper input::placeholder {
+  color: #94a3b8;
+}
+
+[data-theme="dark"] .paste-action {
+  background: #25334d;
+  color: #e2e8f0;
+  border: 1px solid #334155;
+}
+
+[data-theme="dark"] .shortcut-card,
+[data-theme="dark"] .info-card,
+[data-theme="dark"] .install-option-card {
+  background: var(--bg-card);
+  border-color: var(--border-light);
+  color: var(--text-main);
+}
+
+[data-theme="dark"] .dashboard-modal-card,
+[data-theme="dark"] .pwa-modal-card,
+[data-theme="dark"] .booking-modal-card {
+  background: var(--bg-card);
+  color: var(--text-main);
+}
+
+[data-theme="dark"] .install-option-desc,
+[data-theme="dark"] .install-choice-subtitle {
+  color: var(--text-muted);
+}
+
+[data-theme="dark"] .dash-menu-row {
+  background: var(--bg-card-subtle);
+  border-color: var(--border-light);
+  color: var(--text-main);
+}
+
+[data-theme="dark"] .dash-menu-row small {
+  color: var(--text-muted);
+}
+
+[data-theme="dark"] .dash-menu-row:hover {
+  background: #233354;
+  border-color: var(--irctc-orange);
 }
 
 .input-icon {
@@ -2532,6 +2587,7 @@ a:hover {
     display: flex;
     overflow-x: auto;
     gap: 8px;
+    padding-top: 12px;
     padding-bottom: 6px;
     -webkit-overflow-scrolling: touch;
     scrollbar-width: none;
@@ -3451,6 +3507,68 @@ a:hover {
   background: var(--bg-card-subtle);
 }
 
+.dashboard-menu-links {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.dash-menu-row {
+  width: 100%;
+  background: var(--bg-card, #ffffff);
+  border: 1px solid var(--border-light, #e2e8f0);
+  border-radius: 10px;
+  padding: 12px 14px;
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  justify-content: flex-start;
+  gap: 12px;
+  text-align: left;
+  cursor: pointer;
+  color: var(--text-main, #0f172a);
+  transition: all 0.15s ease;
+}
+
+.dash-menu-row:hover {
+  border-color: var(--irctc-orange, #ea580c);
+  background: var(--bg-card-subtle, #f8fafc);
+}
+
+.dash-menu-row .dash-icon {
+  font-size: 1.25rem;
+  line-height: 1;
+  width: 30px;
+  text-align: center;
+  flex-shrink: 0;
+}
+
+.dash-menu-row .dash-info {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  min-width: 0;
+  gap: 2px;
+}
+
+.dash-menu-row .dash-info strong {
+  font-size: 0.9rem;
+  font-weight: 700;
+  line-height: 1.25;
+}
+
+.dash-menu-row .dash-info small {
+  font-size: 0.75rem;
+  color: var(--text-muted, #64748b);
+  line-height: 1.2;
+}
+
+.dash-menu-row .dash-arrow {
+  font-size: 0.95rem;
+  color: var(--text-muted, #64748b);
+  flex-shrink: 0;
+}
+
 /* Mobile Responsive Adjustments */
 @media (max-width: 768px) {
   .header-nav-links {
@@ -3864,6 +3982,10 @@ a:hover {
 /* ==========================================================================
    CLASS CARD SELECTION & HIGHLIGHT STYLES
    ========================================================================== */
+.train-classes-container {
+  padding-top: 12px;
+}
+
 .class-card {
   position: relative;
   cursor: pointer;
@@ -4059,14 +4181,14 @@ a:hover {
     flex-shrink: 0 !important;
   }
 
-  /* MOBILE PRIMARY QUICK NAVIGATION BAR */
+  /* MOBILE PRIMARY QUICK NAVIGATION BAR (5 TABS) */
   .mobile-primary-nav {
     display: grid !important;
-    grid-template-columns: repeat(4, 1fr) !important;
+    grid-template-columns: repeat(5, 1fr) !important;
     background: #091e38 !important;
     border-bottom: 2px solid var(--irctc-orange, #ea580c) !important;
-    padding: 4px 6px !important;
-    gap: 4px !important;
+    padding: 4px 4px !important;
+    gap: 2px !important;
     width: 100% !important;
     box-sizing: border-box !important;
     position: sticky !important;
@@ -4173,6 +4295,10 @@ a:hover {
   .quick-shortcuts-row {
     grid-template-columns: 1fr 1fr !important;
     gap: 8px !important;
+  }
+
+  .quick-shortcuts-row .shortcut-card:nth-child(3):last-child {
+    grid-column: 1 / -1 !important;
   }
 
   .shortcut-card {

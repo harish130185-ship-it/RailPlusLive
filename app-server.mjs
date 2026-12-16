@@ -432,7 +432,7 @@ export function createHandler({ apiKey = process.env.RAILKIT_API_KEY, apiUrl = p
     const now = Date.now();
     const list = (recent.get(ip) || []).filter(t => t > now - 60_000);
     if (recent.size > 10000) recent.clear();
-    if (list.length >= 12) { recent.set(ip, list); return false; }
+    if (list.length >= 30) { recent.set(ip, list); return false; }
     list.push(now); recent.set(ip, list); return true;
   }
 

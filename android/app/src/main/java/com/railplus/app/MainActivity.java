@@ -80,6 +80,7 @@ public class MainActivity extends Activity {
         settings.setUseWideViewPort(true);
         settings.setLoadWithOverviewMode(true);
         settings.setSupportZoom(false);
+        settings.setUserAgentString(settings.getUserAgentString() + " RailPlusAndroidApp/1.0.3");
 
         CookieManager.getInstance().setAcceptThirdPartyCookies(browser, false);
         browser.setWebChromeClient(new WebChromeClient());

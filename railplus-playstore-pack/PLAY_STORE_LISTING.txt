@@ -1,0 +1,37 @@
+=== RAILPLUS — GOOGLE PLAY STORE LISTING TEXT ===
+
+APP NAME (max 30 chars):
+RailPlus: PNR & Live Train
+
+SHORT DESCRIPTION (max 80 chars):
+Indian Railway PNR status, live train running, seat availability & fare info.
+
+FULL DESCRIPTION:
+RailPlus is a fast, simple, and free Indian Railway travel enquiry companion.
+No login, no password, and no account required — just open and check instantly.
+
+KEY FEATURES:
+- PNR Status Enquiry: Check 10-digit PNR booking status, current status & chart status.
+- Train Search: Find direct trains between any two stations with timings & classes.
+- Seat Availability: Check Sleeper (SL), 3A, 2A, 1A availability across quotas.
+- Live Train Running Status: View last reported station, delay, and route timeline.
+- Fare Enquiry: Clear breakdown of base fare, reservation, superfast & total fare.
+- Multilingual UI: Switch easily between English, Hindi (हिंदी), and Hinglish.
+- Dark & Light Mode: Comfortable viewing day or night.
+
+DISCLAIMER:
+RailPlus is an independent railway information helper and is NOT affiliated with,
+authorized by, sponsored by, or endorsed by Indian Railways, IRCTC, CRIS, or the
+Government of India. Official bookings and final confirmations should always be
+completed on official portals: https://www.irctc.co.in and https://www.indianrail.gov.in
+
+CATEGORY: Travel & Local
+PRIVACY POLICY URL: https://www.railplus.in/privacy.html
+GOVERNMENT APPS DECLARATION: No
+ADS: No, my app does not contain ads
+APP ACCESS: All functionality is available without special access / login
+DATA SAFETY: No login accounts; no personal passenger profiles stored on servers.
+RELEASE VERSION: 1.0.2 (versionCode 3)
+
+NOTE: Upload video/railplus-step-by-step-1080x1920.mp4 to YouTube (Unlisted or Public)
+and paste the YouTube URL in Play Console -> Store Listing -> Video.

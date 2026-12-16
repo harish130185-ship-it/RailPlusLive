@@ -213,8 +213,7 @@
     // Synchronize Mobile Primary Navigation Quick Bar
     document.querySelectorAll('.mobile-nav-btn').forEach(btn => {
       const targetTab = btn.dataset.tab;
-      const isMatch = targetTab === name || (targetTab === 'seats' && (name === 'seats' || name === 'fare'));
-      btn.classList.toggle('active', isMatch);
+      btn.classList.toggle('active', targetTab === name);
     });
 
     // Record real analytics pageview
@@ -237,6 +236,17 @@
     });
   });
 
+  function getPnrCounterLabel(len) {
+    const lang = localStorage.getItem('railplus_lang') || 'en';
+    const unit = lang === 'hi' ? 'अंक' : 'digits';
+    return `${len} / 10 ${unit}`;
+  }
+
+  function updatePnrCounter(len) {
+    const el = $('pnr-counter');
+    if (el) el.textContent = getPnrCounterLabel(len);
+  }
+
   // Default to PNR Tab on page load
   switchTab('pnr');
 
@@ -255,7 +265,7 @@
     });
 
     // 3. Reset input counters
-    if (pnrCounter) pnrCounter.textContent = '0 / 10 अंक';
+    updatePnrCounter(0);
     if (trainCounter) trainCounter.textContent = '0 / 5';
 
     // 4. Clear dataset codes and values on autocomplete inputs
@@ -322,7 +332,7 @@
   if (pnrInput) {
     pnrInput.addEventListener('input', (e) => {
       e.target.value = e.target.value.replace(/\D/g, '').slice(0, 10);
-      if (pnrCounter) pnrCounter.textContent = `${e.target.value.length} / 10 अंक`;
+      updatePnrCounter(e.target.value.length);
     });
   }
 
@@ -344,7 +354,7 @@
         const digits = text.replace(/\D/g, '').slice(0, 10);
         if (digits && pnrInput) {
           pnrInput.value = digits;
-          if (pnrCounter) pnrCounter.textContent = `${digits.length} / 10 अंक`;
+          updatePnrCounter(digits.length);
           pnrInput.focus();
         }
       } catch (_) {}
@@ -1416,7 +1426,9 @@
     }
   }
 
-  function selectClassOnTrainCard(card) {
+  const inFlightSeatRequests = new Map();
+
+  function selectClassOnTrainCard(card, shouldFetch = true) {
     if (!card) return;
     const trainCard = card.closest('.train-journey-card');
     if (!trainCard) return;
@@ -1451,7 +1463,7 @@
       }
     }
 
-    if (trainNo && fromCode && toCode && date && cls) {
+    if (shouldFetch && trainNo && fromCode && toCode && date && cls) {
       fetchClassSeat(trainNo, fromCode, toCode, date, cls, wasAlreadySelected);
     }
   }
@@ -1474,24 +1486,36 @@
       }
     }
 
+    if (inFlightSeatRequests.has(cacheKey)) {
+      return inFlightSeatRequests.get(cacheKey);
+    }
+
     if (statusEl) {
       statusEl.className = 'class-status-text loading';
       statusEl.textContent = 'जांच हो रही...';
     }
 
-    try {
-      const url = `/api/seats?number=${encodeURIComponent(trainNo)}&from=${encodeURIComponent(safeFrom)}&to=${encodeURIComponent(safeTo)}&date=${encodeURIComponent(safeDate)}&class=${encodeURIComponent(cls)}&quota=GN`;
-      const res = await fetchLive(url);
-      setCachedSeat(cacheKey, res);
-      applySeatDataToCard(res, fareEl, statusEl, predEl, cardEl);
-    } catch (err) {
-      if (statusEl) {
-        statusEl.className = 'class-status-text';
-        statusEl.style.background = '#f1f5f9';
-        statusEl.style.color = '#64748b';
-        statusEl.textContent = 'उपलब्ध नहीं';
+    const reqPromise = (async () => {
+      try {
+        const url = `/api/seats?number=${encodeURIComponent(trainNo)}&from=${encodeURIComponent(safeFrom)}&to=${encodeURIComponent(safeTo)}&date=${encodeURIComponent(safeDate)}&class=${encodeURIComponent(cls)}&quota=GN`;
+        const res = await fetchLive(url);
+        setCachedSeat(cacheKey, res);
+        applySeatDataToCard(res, fareEl, statusEl, predEl, cardEl);
+      } catch (err) {
+        if (statusEl) {
+          const isRateLimited = /429|limit|बहुत सारे/i.test(String(err?.message || ''));
+          statusEl.className = 'class-status-text';
+          statusEl.style.background = isRateLimited ? '#fef3c7' : '#f1f5f9';
+          statusEl.style.color = isRateLimited ? '#92400e' : '#64748b';
+          statusEl.textContent = isRateLimited ? '1 min बाद देखें' : 'उपलब्ध नहीं';
+        }
+      } finally {
+        inFlightSeatRequests.delete(cacheKey);
       }
-    }
+    })();
+
+    inFlightSeatRequests.set(cacheKey, reqPromise);
+    return reqPromise;
   }
 
   function renderRoute(data, demo = false, ctx = {}) {
@@ -1589,7 +1613,7 @@
               ${classesHtml}
             </div>
             <div class="train-booking-bar" style="margin-top:12px;padding-top:10px;border-top:1px dashed #e2e8f0;display:flex;justify-content:flex-end;align-items:center;gap:12px;">
-              <span style="font-size:0.75rem;color:#64748b;">Official Booking Assistance</span>
+              <span style="font-size:0.75rem;color:#64748b;">IRCTC Booking Helper</span>
               <button type="button" class="btn-book-train" 
                       data-train="${safe(trainNo)}" 
                       data-trainname="${safe(t.trainName)}"
@@ -1664,31 +1688,29 @@
       });
     });
 
-    // Automatically select the active travel class for each train card
+    // Highlight default travel class visually on all cards WITHOUT firing 16+ simultaneous API calls
     const defaultSearchCls = $('hero-class-select')?.value || 'SL';
-    document.querySelectorAll('.train-journey-card').forEach(tc => {
+    const topAutoTargets = [];
+    document.querySelectorAll('.train-journey-card').forEach((tc, idx) => {
       const match = tc.querySelector(`.class-card[data-class="${defaultSearchCls}"]`) || tc.querySelector('.class-card');
       if (match) {
-        selectClassOnTrainCard(match);
+        selectClassOnTrainCard(match, false);
+        if (idx < 3 && !demo) {
+          topAutoTargets.push(match);
+        }
       }
     });
 
-    // Auto-fetch seats for top 2 trains in live mode (with staggering)
-    if (!demo && trains.length > 0) {
-      const topTrains = trains.slice(0, 2);
-      let delay = 300;
-      topTrains.forEach(t => {
-        const classes = parseTrainClasses(t).slice(0, 3);
-        const tNo = String(t.trainNumber || '');
-        const fromStn = t.fromCode || searchFrom;
-        const toStn = t.toCode || searchTo;
-
-        classes.forEach(cls => {
-          setTimeout(() => {
-            fetchClassSeat(tNo, fromStn, toStn, targetDate, cls);
-          }, delay);
-          delay += 500;
-        });
+    // Auto-fetch live seats ONLY for the top 3 trains' selected class (staggered to avoid 429 rate limits).
+    // All other trains/classes load live on-demand when the user clicks them.
+    if (!demo && topAutoTargets.length > 0) {
+      topAutoTargets.forEach((card, i) => {
+        setTimeout(() => {
+          const { train, from, to, date, class: cls } = card.dataset;
+          if (train && from && to && date && cls) {
+            fetchClassSeat(train, from, to, date, cls, false);
+          }
+        }, 250 + i * 450);
       });
     }
   }
@@ -1739,7 +1761,7 @@
             switchTab('pnr');
             if (pnrInput) {
               pnrInput.value = val;
-              if (pnrCounter) pnrCounter.textContent = `${val.length} / 10 अंक`;
+              updatePnrCounter(val.length);
               $('pnr-form')?.dispatchEvent(new Event('submit'));
             }
           } else {
@@ -1939,7 +1961,7 @@
     hideFeedback();
     if (pnrInput) {
       pnrInput.value = '2451893620';
-      if (pnrCounter) pnrCounter.textContent = '10 / 10 अंक';
+      updatePnrCounter(10);
     }
     renderPNR({
       pnr: '2451893620',
@@ -2168,7 +2190,7 @@
       btn_install_app: 'Install App',
       btn_dashboard: 'Menu',
       hero_booking_title: 'Search & Book Trains',
-      hero_badge: 'IRCTC Authorized Workflow',
+      hero_badge: 'Independent Railway Helper',
       lbl_from_station: 'From Station',
       lbl_to_station: 'To Station',
       lbl_journey_date: 'Journey Date',
@@ -2201,6 +2223,18 @@
       tab_seats: 'Seat Availability (Seats)',
       tab_live: 'Live Train (Running)',
       tab_fare: 'Fare Enquiry (Fare)',
+      mob_tab_route: 'Trains',
+      mob_tab_pnr: 'PNR',
+      mob_tab_live: 'Live',
+      mob_tab_seats: 'Seats',
+      mob_tab_fare: 'Fare',
+      pnr_panel_title: 'Check Passenger Name Record (PNR) Status',
+      pnr_panel_desc: 'Get real-time railway confirmation status, coach, berth, and final chart preparation details.',
+      route_panel_desc: 'Search all direct trains between stations, check live availability, and plan your journey.',
+      seats_panel_desc: 'View confirmed, RAC, and waiting list seats across Sleeper and AC classes.',
+      live_panel_desc: 'Track train location, delay in minutes, platform number, and upcoming station stops.',
+      fare_panel_desc: 'Detailed fare breakdown including base fare, reservation fee, and superfast charges.',
+      btn_paste: 'Paste',
       lbl_pnr_number: '10-Digit PNR Number',
       pnr_subtext: 'Real-time chart status & passenger berths',
       btn_check_pnr: 'Check PNR Status',
@@ -2226,7 +2260,7 @@
       info_first_chart: 'Prepared approximately 4 hours prior to train departure.',
       info_second_chart: 'Final chart prepared ~30 minutes prior from charting station.',
       info_helpline: 'Railway Helpline: 139 | Medical & Security Emergency',
-      info_official: 'Authorized Partner Workflow: Prepares journey & hands off to IRCTC portal.',
+      info_official: 'Independent Travel Helper: Not affiliated with Indian Railways or IRCTC. Prepares details & opens the official IRCTC portal for booking.',
       booking_modal_title: 'RailPlus Booking Assistance',
       step_train: '1. Train Info',
       step_passengers: '2. Passengers',
@@ -2301,8 +2335,8 @@
       install_modal_subtitle: 'Choose how you want to install RailPlus on your device:',
       install_option_apk_title: 'Android App (.APK)',
       install_option_apk_badge: 'Recommended for Android',
-      install_option_apk_desc: 'Download the official Android APK directly. Fast installation for all Android smartphones.',
-      install_btn_apk: 'Download APK (v1.0.2)',
+      install_option_apk_desc: 'Download the RailPlus Android APK directly. Fast installation for all Android smartphones.',
+      install_btn_apk: 'Download APK (v1.0.3)',
       install_option_pwa_title: 'Web App (Add to Home)',
       install_option_pwa_badge: 'All Devices • No Download',
       install_option_pwa_desc: 'Add directly to your home screen from your browser. Works on iPhone, Android, and Desktop.',
@@ -2326,7 +2360,7 @@
       btn_install_app: 'ऐप इंस्टॉल करें',
       btn_dashboard: 'मेन्यू',
       hero_booking_title: 'ट्रेन खोजें एवं यात्रा प्लान करें',
-      hero_badge: 'IRCTC प्राधिकृत कार्यप्रवाह',
+      hero_badge: 'स्वतंत्र रेलवे सहायक',
       lbl_from_station: 'कहाँ से (From Station)',
       lbl_to_station: 'कहाँ तक (To Station)',
       lbl_journey_date: 'यात्रा तिथि (Journey Date)',
@@ -2359,6 +2393,18 @@
       tab_seats: 'सीट उपलब्धता (Seats)',
       tab_live: 'लाइव ट्रेन (Running)',
       tab_fare: 'किराया सूची (Fare)',
+      mob_tab_route: 'ट्रेन',
+      mob_tab_pnr: 'PNR',
+      mob_tab_live: 'लाइव',
+      mob_tab_seats: 'सीट',
+      mob_tab_fare: 'किराया',
+      pnr_panel_title: 'PNR स्थिति जांचें',
+      pnr_panel_desc: 'रीयल-टाइम टिकट कन्फर्मेशन स्थिति, कोच, बर्थ और फाइनल चार्ट की जानकारी पाएं।',
+      route_panel_desc: 'दो स्टेशनों के बीच सभी सीधी ट्रेनें खोजें, सीट स्थिति देखें और यात्रा प्लान करें।',
+      seats_panel_desc: 'स्लीपर और AC क्लास में कन्फर्म, RAC और वेटिंग लिस्ट सीटें देखें।',
+      live_panel_desc: 'ट्रेन की लाइव लोकेशन, देरी (मिनट), प्लेटफॉर्म नंबर और आने वाले स्टेशन ट्रैक करें।',
+      fare_panel_desc: 'बेस किराया, रिज़र्वेशन शुल्क और सुपरफास्ट चार्ज का पूरा विवरण देखें।',
+      btn_paste: 'पेस्ट',
       lbl_pnr_number: '10-अंकों का PNR नंबर',
       pnr_subtext: 'रीयल-टाइम चार्ट स्थिति एवं बर्थ विवरण',
       btn_check_pnr: 'PNR स्थिति जांचें',
@@ -2384,7 +2430,7 @@
       info_first_chart: 'ट्रेन प्रस्थान से लगभग 4 घंटे पूर्व पहला चार्ट बनता है।',
       info_second_chart: 'चार्टिंग स्टेशन से प्रस्थान से 30 मिनट पूर्व अंतिम चार्ट।',
       info_helpline: 'रेलवे हेल्पलाइन: 139 | चिकित्सा एवं सुरक्षा आपातकाल',
-      info_official: 'सहायता कार्यप्रवाह: यात्रा विवरण तैयार कर आधिकारिक IRCTC पोर्टल पर भेजता है।',
+      info_official: 'स्वतंत्र यात्रा सहायक: भारतीय रेल या IRCTC से संबद्ध नहीं। विवरण तैयार कर आधिकारिक IRCTC पोर्टल पर ले जाता है।',
       booking_modal_title: 'RailPlus बुकिंग सहायता',
       step_train: '1. ट्रेन विवरण',
       step_passengers: '2. यात्री चयन',
@@ -2459,8 +2505,8 @@
       install_modal_subtitle: 'अपनी सुविधानुसार ऐप इंस्टॉल करने का विकल्प चुनें:',
       install_option_apk_title: 'Android ऐप (.APK फ़ाइल)',
       install_option_apk_badge: 'Android फ़ोनों के लिए सर्वोत्तम',
-      install_option_apk_desc: 'सीधे आधिकारिक Android APK डाउनलोड करें। सभी Android स्मार्टफोन पर तुरंत इंस्टॉल।',
-      install_btn_apk: 'APK डाउनलोड करें (v1.0.2)',
+      install_option_apk_desc: 'सीधे RailPlus Android APK डाउनलोड करें। सभी Android स्मार्टफोन पर तुरंत इंस्टॉल।',
+      install_btn_apk: 'APK डाउनलोड करें (v1.0.3)',
       install_option_pwa_title: 'वेब ऐप (होम स्क्रीन में जोड़ें)',
       install_option_pwa_badge: 'सभी डिवाइस • बिना डाउनलोड',
       install_option_pwa_desc: 'बिना कोई फ़ाइल डाउनलोड किए सीधे ब्राउज़र से होम स्क्रीन पर जोड़ें। iPhone और Android दोनों पर काम करता है।',
@@ -2484,7 +2530,7 @@
       btn_install_app: 'App Install Karein',
       btn_dashboard: 'Menu',
       hero_booking_title: 'Train Khojein & Book Karein',
-      hero_badge: 'IRCTC Authorized Workflow',
+      hero_badge: 'Independent Railway Helper',
       lbl_from_station: 'Kahan Se (From)',
       lbl_to_station: 'Kahan Tak (To)',
       lbl_journey_date: 'Journey Date',
@@ -2517,6 +2563,18 @@
       tab_seats: 'Seat Availability (Seats)',
       tab_live: 'Live Train (Running)',
       tab_fare: 'Fare Enquiry (Fare)',
+      mob_tab_route: 'Trains',
+      mob_tab_pnr: 'PNR',
+      mob_tab_live: 'Live',
+      mob_tab_seats: 'Seats',
+      mob_tab_fare: 'Fare',
+      pnr_panel_title: 'PNR Status Check Karein',
+      pnr_panel_desc: 'Real-time ticket confirmation, coach, berth aur final chart ki jankari dekhein.',
+      route_panel_desc: 'Do stations ke beech sabhi direct trains search karein aur availability dekhein.',
+      seats_panel_desc: 'Sleeper aur AC class me confirmed, RAC aur waiting seats check karein.',
+      live_panel_desc: 'Train ki live location, delay, platform number aur aane wale station track karein.',
+      fare_panel_desc: 'Base fare, reservation fee aur superfast charges ka poora breakdown dekhein.',
+      btn_paste: 'Paste',
       lbl_pnr_number: '10-Digit PNR Number',
       pnr_subtext: 'Real-time chart status & passenger berths',
       btn_check_pnr: 'PNR Status Check Karein',
@@ -2542,7 +2600,7 @@
       info_first_chart: 'Train departure se approx 4 hours pehle first chart banta hai.',
       info_second_chart: 'Charting station se departure se ~30 min pehle final chart.',
       info_helpline: 'Railway Helpline: 139 | Medical & Security Emergency',
-      info_official: 'Authorized Partner Workflow: Prepares journey & hands off to IRCTC portal.',
+      info_official: 'Independent Travel Helper: Indian Railways ya IRCTC se affiliated nahi hai. Details ready karke official IRCTC portal par open karta hai.',
       booking_modal_title: 'RailPlus Booking Assistance',
       step_train: '1. Train Info',
       step_passengers: '2. Passengers',
@@ -2617,8 +2675,8 @@
       install_modal_subtitle: 'App install karne ka option select karein:',
       install_option_apk_title: 'Android App (.APK File)',
       install_option_apk_badge: 'Android Phones ke liye Best',
-      install_option_apk_desc: 'Direct official Android APK download karein. Sabhi Android phone par instant install.',
-      install_btn_apk: 'APK Download Karein (v1.0.2)',
+      install_option_apk_desc: 'Direct RailPlus Android APK download karein. Sabhi Android phone par instant install.',
+      install_btn_apk: 'APK Download Karein (v1.0.3)',
       install_option_pwa_title: 'Web App (Add to Home)',
       install_option_pwa_badge: 'All Devices • No Download',
       install_option_pwa_desc: 'Bina download kiye direct browser se home screen me add karein. iPhone & Android dono par chalta hai.',
@@ -2659,6 +2717,8 @@
     if (selector && selector.value !== activeLang) {
       selector.value = activeLang;
     }
+
+    updatePnrCounter($('pnr-input')?.value?.length || 0);
   }
 
   // Setup Language Selector
@@ -3299,8 +3359,15 @@
   // ==========================================================================
   // CONTROLLED PWA INSTALL EXPERIENCE (No auto banners, single header trigger)
   // ==========================================================================
-  // Update header install button status if already standalone
-  if (isStandalone) {
+  // Hide external install/APK prompts when running inside the Play Store Android WebView app
+  const isAndroidWrapperApp = /RailPlusAndroidApp/i.test(navigator.userAgent || '');
+  if (isAndroidWrapperApp) {
+    const hdrBtn = $('header-install-btn');
+    if (hdrBtn) hdrBtn.style.display = 'none';
+    const menuInstallBtn = $('dash-menu-install');
+    if (menuInstallBtn) menuInstallBtn.style.display = 'none';
+    document.querySelectorAll('.apk-card').forEach(el => { el.style.display = 'none'; });
+  } else if (isStandalone) {
     const hdrBtn = $('header-install-btn');
     if (hdrBtn) {
       hdrBtn.textContent = 'App Installed ✓';
