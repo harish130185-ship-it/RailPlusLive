@@ -354,10 +354,41 @@ async function readBody(req) {
   catch { throw Object.assign(new Error('Invalid JSON body'), { status: 400 }); }
 }
 
-export function createHandler({ apiKey = process.env.RAILKIT_API_KEY, apiUrl = process.env.RAILKIT_API_URL || PROVIDER_DEFAULT, fetchImpl = fetch, sdkImpl = null, trustProxy = process.env.TRUST_PROXY === 'true' } = {}) {
+/**
+ * Compares an incoming secret against the configured server secret in constant time.
+ * Rejects missing, empty, or whitespace-only secrets on either side.
+ */
+function secretsEqual(provided, expected) {
+  if (typeof provided !== 'string' || typeof expected !== 'string') return false;
+  if (!provided || !expected.trim()) return false;
+  const providedDigest = crypto.createHash('sha256').update(provided).digest();
+  const expectedDigest = crypto.createHash('sha256').update(expected).digest();
+  return crypto.timingSafeEqual(providedDigest, expectedDigest);
+}
+
+export function createHandler({
+  apiKey = process.env.RAILKIT_API_KEY,
+  adminApiKey,
+  apiUrl = process.env.RAILKIT_API_URL || PROVIDER_DEFAULT,
+  fetchImpl = fetch,
+  sdkImpl = null,
+  trustProxy = process.env.TRUST_PROXY === 'true',
+  analytics = { recordEvent, getAnalyticsSummary, clearAnalyticsData }
+} = {}) {
   const recent = new Map();
   const trainRoutes = new Map();
   const validKey = apiKey && apiKey !== 'PASTE_YOUR_OWN_RAILKIT_KEY_HERE';
+
+  function isAdminAuthorized(req, requestUrl) {
+    // Require an explicit server-side ADMIN_API_KEY (never fall back to a hardcoded default).
+    const rawExpected = adminApiKey !== undefined ? adminApiKey : process.env.ADMIN_API_KEY;
+    const expectedKey = typeof rawExpected === 'string' && rawExpected.trim() ? rawExpected : '';
+    const headerVal = req.headers['x-admin-key'];
+    const headerKey = typeof headerVal === 'string' ? headerVal : '';
+    const queryKey = requestUrl.searchParams.get('adminKey') || '';
+    const providedKey = headerKey || queryKey;
+    return secretsEqual(providedKey, expectedKey);
+  }
   async function providerGet(route) {
     if (!validKey) throw Object.assign(new Error('RailKit API key जोड़ने के बाद ही लाइव स्टेटस मिलेगा।'), { status: 503 });
 
@@ -523,7 +554,7 @@ export function createHandler({ apiKey = process.env.RAILKIT_API_KEY, apiUrl = p
         if (req.method !== 'POST') return error(res, 405, 'Method not allowed');
         const body = await readBody(req);
         const userAgent = req.headers['user-agent'] || '';
-        const result = recordEvent({
+        const result = analytics.recordEvent({
           visitorId: body?.visitorId,
           sessionId: body?.sessionId,
           page: body?.page,
@@ -537,22 +568,18 @@ export function createHandler({ apiKey = process.env.RAILKIT_API_KEY, apiUrl = p
 
       if (pathname === '/api/admin/analytics') {
         if (req.method !== 'GET') return error(res, 405, 'Method not allowed');
-        const adminKey = req.headers['x-admin-key'] || requestUrl.searchParams.get('adminKey');
-        const expectedKey = process.env.ADMIN_API_KEY || 'railplus_admin_2026';
-        if (!adminKey || adminKey !== expectedKey) {
+        if (!isAdminAuthorized(req, requestUrl)) {
           return error(res, 401, 'Unauthorized: Admin authentication key required.');
         }
-        return sendJson(res, 200, getAnalyticsSummary());
+        return sendJson(res, 200, analytics.getAnalyticsSummary());
       }
 
       if (pathname === '/api/admin/analytics/clear') {
         if (req.method !== 'POST') return error(res, 405, 'Method not allowed');
-        const adminKey = req.headers['x-admin-key'] || requestUrl.searchParams.get('adminKey');
-        const expectedKey = process.env.ADMIN_API_KEY || 'railplus_admin_2026';
-        if (!adminKey || adminKey !== expectedKey) {
+        if (!isAdminAuthorized(req, requestUrl)) {
           return error(res, 401, 'Unauthorized: Admin authentication key required.');
         }
-        return sendJson(res, 200, clearAnalyticsData());
+        return sendJson(res, 200, analytics.clearAnalyticsData());
       }
       if (pathname === '/api/pnr') {
         if (req.method !== 'POST') return error(res, 405, 'Use POST /api/pnr');

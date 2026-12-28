@@ -1,5 +1,8 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
+import fs from 'node:fs';
+import os from 'node:os';
+import path from 'node:path';
 import { createApp, normalizePNR, normalizeTrain } from '../app-server.mjs';
 
 const pnrMock = { success: true, data: {
@@ -257,73 +260,181 @@ test('modular IRCTC gateway reports integration status and prepares booking assi
   });
 });
 
-test('analytics records visitor events, deduplicates spam, and protects admin dashboard', async () => {
-  await withServer({}, async url => {
-    // 1. Record first pageview
-    const track1 = await fetch(`${url}/api/analytics/track`, {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json', 'User-Agent': 'Mozilla/5.0 (iPhone; CPU iPhone OS 16_0 like Mac OS X)' },
-      body: JSON.stringify({
-        visitorId: 'vis_test_123',
-        sessionId: 'sess_1',
-        page: '#route',
-        device: 'mobile',
-        isReturning: false,
-        referrer: 'direct'
-      })
-    });
-    assert.equal(track1.status, 200);
-    const res1 = await track1.json();
-    assert.equal(res1.recorded, true);
+test('analytics records visitor events, deduplicates spam, and protects admin dashboard with dummy key', async () => {
+  const dummyAdminKey = 'dummy-test-admin-key-9876';
+  const origCwd = process.cwd();
+  const tmpDir = fs.mkdtempSync(path.join(os.tmpdir(), 'railplus-analytics-test-'));
+  let isolatedAnalytics;
+  try {
+    process.chdir(tmpDir);
+    isolatedAnalytics = await import(`../lib/analytics-service.mjs?isolated=${Date.now()}`);
+  } finally {
+    process.chdir(origCwd);
+  }
 
-    // 2. Duplicate pageview within 3 seconds should be deduplicated
-    const trackDup = await fetch(`${url}/api/analytics/track`, {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({
-        visitorId: 'vis_test_123',
-        sessionId: 'sess_1',
-        page: '#route',
-        device: 'mobile'
-      })
-    });
-    assert.equal(trackDup.status, 200);
-    const resDup = await trackDup.json();
-    assert.equal(resDup.recorded, false);
-    assert.equal(resDup.reason, 'deduplicated');
+  try {
+    await withServer({ adminApiKey: dummyAdminKey, analytics: isolatedAnalytics }, async url => {
+      // 1. Record first pageview
+      const track1 = await fetch(`${url}/api/analytics/track`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json', 'User-Agent': 'Mozilla/5.0 (iPhone; CPU iPhone OS 16_0 like Mac OS X)' },
+        body: JSON.stringify({
+          visitorId: 'vis_test_123',
+          sessionId: 'sess_1',
+          page: '#route',
+          device: 'mobile',
+          isReturning: false,
+          referrer: 'direct'
+        })
+      });
+      assert.equal(track1.status, 200);
+      const res1 = await track1.json();
+      assert.equal(res1.recorded, true);
 
-    // 3. Different page should be recorded
-    const track2 = await fetch(`${url}/api/analytics/track`, {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({
-        visitorId: 'vis_test_123',
-        sessionId: 'sess_1',
-        page: '#pnr',
-        device: 'mobile'
-      })
-    });
-    assert.equal(track2.status, 200);
-    assert.equal((await track2.json()).recorded, true);
+      // 2. Duplicate pageview within 3 seconds should be deduplicated
+      const trackDup = await fetch(`${url}/api/analytics/track`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          visitorId: 'vis_test_123',
+          sessionId: 'sess_1',
+          page: '#route',
+          device: 'mobile'
+        })
+      });
+      assert.equal(trackDup.status, 200);
+      const resDup = await trackDup.json();
+      assert.equal(resDup.recorded, false);
+      assert.equal(resDup.reason, 'deduplicated');
 
-    // 4. Admin analytics unauthorized access rejected
-    const unauth = await fetch(`${url}/api/admin/analytics`);
-    assert.equal(unauth.status, 401);
+      // 3. Different page should be recorded
+      const track2 = await fetch(`${url}/api/analytics/track`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          visitorId: 'vis_test_123',
+          sessionId: 'sess_1',
+          page: '#pnr',
+          device: 'mobile'
+        })
+      });
+      assert.equal(track2.status, 200);
+      assert.equal((await track2.json()).recorded, true);
 
-    const badKey = await fetch(`${url}/api/admin/analytics`, {
-      headers: { 'x-admin-key': 'wrong_password' }
-    });
-    assert.equal(badKey.status, 401);
+      // 4. Admin analytics unauthorized access rejected (missing, empty, old default, wrong)
+      assert.equal((await fetch(`${url}/api/admin/analytics`)).status, 401);
+      assert.equal((await fetch(`${url}/api/admin/analytics`, { headers: { 'x-admin-key': '' } })).status, 401);
+      assert.equal((await fetch(`${url}/api/admin/analytics`, { headers: { 'x-admin-key': 'railplus_admin_2026' } })).status, 401);
+      assert.equal((await fetch(`${url}/api/admin/analytics`, { headers: { 'x-admin-key': 'wrong_password' } })).status, 401);
 
-    // 5. Admin analytics authorized access succeeded with real data
-    const auth = await fetch(`${url}/api/admin/analytics`, {
-      headers: { 'x-admin-key': 'railplus_admin_2026' }
+      // 5. Admin analytics authorized access succeeded with dummy key via header and query param
+      const authHeader = await fetch(`${url}/api/admin/analytics`, {
+        headers: { 'x-admin-key': dummyAdminKey }
+      });
+      assert.equal(authHeader.status, 200);
+      const stats = await authHeader.json();
+      assert.equal(stats.success, true);
+      assert.ok(stats.data.metrics.totalUniqueVisitors >= 1);
+      assert.ok(stats.data.metrics.totalPageViews >= 2);
+      assert.ok(stats.data.topPages.length > 0);
+
+      const authQuery = await fetch(`${url}/api/admin/analytics?adminKey=${encodeURIComponent(dummyAdminKey)}`);
+      assert.equal(authQuery.status, 200);
+
+      // Allow debounced analytics write to flush inside temp dir before cleanup
+      await new Promise(resolve => setTimeout(resolve, 1100));
     });
-    assert.equal(auth.status, 200);
-    const stats = await auth.json();
-    assert.equal(stats.success, true);
-    assert.ok(stats.data.metrics.totalUniqueVisitors >= 1);
-    assert.ok(stats.data.metrics.totalPageViews >= 2);
-    assert.ok(stats.data.topPages.length > 0);
-  });
+  } finally {
+    fs.rmSync(tmpDir, { recursive: true, force: true });
+  }
+});
+
+test('admin analytics and clear deny access unless server-side ADMIN_API_KEY is configured and matches', async () => {
+  const prevEnvKey = process.env.ADMIN_API_KEY;
+  let clearCalls = 0;
+  let summaryCalls = 0;
+  const isolatedAnalytics = {
+    recordEvent: () => ({ recorded: true }),
+    getAnalyticsSummary: () => {
+      summaryCalls += 1;
+      return { success: true, data: { metrics: { totalUniqueVisitors: 1, totalPageViews: 1 }, topPages: [] } };
+    },
+    clearAnalyticsData: () => {
+      clearCalls += 1;
+      return { success: true, message: 'All analytics events cleared.' };
+    }
+  };
+
+  try {
+    // 1. Missing process.env.ADMIN_API_KEY: deny all admin requests including legacy default key, while public analytics collection still works
+    delete process.env.ADMIN_API_KEY;
+    await withServer({ analytics: isolatedAnalytics }, async url => {
+      const publicTrack = await fetch(`${url}/api/analytics/track`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ visitorId: 'vis_pub_1', sessionId: 's1', page: '#pnr', device: 'desktop' })
+      });
+      assert.equal(publicTrack.status, 200);
+      assert.equal((await publicTrack.json()).recorded, true);
+
+      for (const headers of [{}, { 'x-admin-key': '' }, { 'x-admin-key': 'railplus_admin_2026' }]) {
+        assert.equal((await fetch(`${url}/api/admin/analytics`, { headers })).status, 401);
+        assert.equal((await fetch(`${url}/api/admin/analytics/clear`, { method: 'POST', headers })).status, 401);
+      }
+      assert.equal((await fetch(`${url}/api/admin/analytics?adminKey=railplus_admin_2026`)).status, 401);
+      assert.equal((await fetch(`${url}/api/admin/analytics/clear?adminKey=railplus_admin_2026`, { method: 'POST' })).status, 401);
+    });
+
+    // 2. Empty / whitespace-only ADMIN_API_KEY: deny even matching empty/whitespace client keys
+    for (const emptyEnv of ['', '   ']) {
+      process.env.ADMIN_API_KEY = emptyEnv;
+      await withServer({ analytics: isolatedAnalytics }, async url => {
+        assert.equal((await fetch(`${url}/api/admin/analytics`, { headers: { 'x-admin-key': emptyEnv } })).status, 401);
+        assert.equal((await fetch(`${url}/api/admin/analytics/clear`, { method: 'POST', headers: { 'x-admin-key': '   ' } })).status, 401);
+        assert.equal((await fetch(`${url}/api/admin/analytics`, { headers: { 'x-admin-key': 'railplus_admin_2026' } })).status, 401);
+      });
+    }
+    assert.equal(summaryCalls, 0);
+    assert.equal(clearCalls, 0);
+
+    // 3. Valid server-side dummy ADMIN_API_KEY: allow exact match, deny missing/empty/wrong/legacy key
+    const dummyEnvKey = 'local-dummy-admin-secret-2026';
+    process.env.ADMIN_API_KEY = dummyEnvKey;
+    await withServer({ analytics: isolatedAnalytics }, async url => {
+      // Denied cases for both endpoints
+      assert.equal((await fetch(`${url}/api/admin/analytics/clear`, { method: 'POST' })).status, 401);
+      assert.equal((await fetch(`${url}/api/admin/analytics/clear`, { method: 'POST', headers: { 'x-admin-key': '' } })).status, 401);
+      assert.equal((await fetch(`${url}/api/admin/analytics/clear`, { method: 'POST', headers: { 'x-admin-key': 'wrong-key' } })).status, 401);
+      assert.equal((await fetch(`${url}/api/admin/analytics/clear`, { method: 'POST', headers: { 'x-admin-key': 'railplus_admin_2026' } })).status, 401);
+      assert.equal((await fetch(`${url}/api/admin/analytics/clear?adminKey=wrong-key`, { method: 'POST' })).status, 401);
+      assert.equal((await fetch(`${url}/api/admin/analytics/clear?adminKey=${encodeURIComponent(dummyEnvKey)}`, {
+        method: 'POST',
+        headers: { 'x-admin-key': 'wrong-key' }
+      })).status, 401);
+      assert.equal(clearCalls, 0);
+
+      // Authorized via header
+      const getOk = await fetch(`${url}/api/admin/analytics`, { headers: { 'x-admin-key': dummyEnvKey } });
+      assert.equal(getOk.status, 200);
+      assert.equal(summaryCalls, 1);
+
+      const clearHeaderOk = await fetch(`${url}/api/admin/analytics/clear`, {
+        method: 'POST',
+        headers: { 'x-admin-key': dummyEnvKey }
+      });
+      assert.equal(clearHeaderOk.status, 200);
+      assert.equal((await clearHeaderOk.json()).success, true);
+      assert.equal(clearCalls, 1);
+
+      // Authorized via query param (used by website dashboard)
+      const clearQueryOk = await fetch(`${url}/api/admin/analytics/clear?adminKey=${encodeURIComponent(dummyEnvKey)}`, {
+        method: 'POST'
+      });
+      assert.equal(clearQueryOk.status, 200);
+      assert.equal(clearCalls, 2);
+    });
+  } finally {
+    if (prevEnvKey === undefined) delete process.env.ADMIN_API_KEY;
+    else process.env.ADMIN_API_KEY = prevEnvKey;
+  }
 });
